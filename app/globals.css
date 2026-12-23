@@ -743,5 +743,5 @@ html[data-theme="dark"] .logo-dark { display: block; }
 @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
 
 /* ---------- Country pages ---------- */
-.h-country { font-size: clamp(2.5rem, 6.6vw, 6.2rem); line-height: 0.98; letter-spacing: -0.035em; }
-.country-pen { font-family: var(--font-hand); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; color: var(--color-pen); transform: rotate(-1.5deg); transform-origin: left; }
+
+.country-pen { font-family: var(--font-hand); font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.1; color: var(--color-pen); transform: rotate(-1.5deg); transform-origin: left; }

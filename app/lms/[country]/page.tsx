@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaqList } from "@/components/home/FaqList";
+import { HeroMark } from "@/components/home/HeroMark";
 import { FeatureExplorer } from "@/components/home/FeatureExplorer";
 import { PricingSection } from "@/components/home/PricingSection";
 import { LMS_FAQ } from "@/components/lms/content";
@@ -52,16 +53,20 @@ export default async function CountryPage({ params }: Props) {
         ]}
       />
 
-      <section className="container-x pb-10 pt-36 sm:pt-44">
-        <h1 className="h-country max-w-5xl">An LMS for tuition centres in {c.name}.</h1>
-        <p className="country-pen mt-5" aria-hidden="true">
-          {cityList(c.cities)}
-        </p>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-20">
-          <p className="max-w-[36rem] text-lg leading-relaxed text-muted sm:text-xl">
-            Live Zoom classes, recordings, tests, fees and parents in one LMS with your academy&apos;s name on it, for academies in{" "}
-            {cityList(c.cities)}. We set it up for you in two to four weeks.
-          </p>
+      {/* Same marked headline as the homepage */}
+      <section className="container-x flex min-h-[94svh] flex-col justify-center pb-16 pt-32 sm:pt-36">
+        <HeroMark place={c.name} />
+
+        <div className="hero-after mt-14 grid gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-20">
+          <div>
+            <p className="country-pen" aria-hidden="true">
+              For tuition centres in {cityList(c.cities)}
+            </p>
+            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-muted sm:text-xl">
+              Live classes, recordings, tests, fees in {c.currency} and parents in one LMS with your academy&apos;s name on it. We set it up
+              for you in two to four weeks.
+            </p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <Link href="#book" className="btn-primary h-[3.25rem] px-7 text-base">
               Book a 20-minute demo

@@ -3,10 +3,11 @@
  * and corrected underneath to "its own platform." Pure CSS animation, played once on load;
  * with reduced motion the marks are simply already there.
  */
-export function HeroMark() {
+export function HeroMark({ place }: { place?: string }) {
   return (
     <h1 className="hero-h1">
-      <span className="sr-only">Your academy runs on its own platform.</span>
+      {/* Screen readers and search engines read this line; country pages name the place in it. */}
+      <span className="sr-only">{place ? `Your tuition academy in ${place} runs on its own platform.` : "Your academy runs on its own platform."}</span>
       <span aria-hidden="true">
         <span className="hero-line" style={{ "--i": 0 } as React.CSSProperties}>
           <span>Your academy</span>
