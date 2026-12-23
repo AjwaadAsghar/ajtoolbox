@@ -45,7 +45,10 @@ export function LocalPrice({ usd }: { usd: number }) {
         </span>
         <span className="text-muted">paid once</span>
       </p>
-      {code !== "USD" && <p className="mt-2 text-sm text-dim">Billed as US${usd.toLocaleString("en-US")}.</p>}
+      <p className="price-split mt-4">
+        Pay {formatIn(code, usd / 2)} to start, and {formatIn(code, usd / 2)} when you go live.
+      </p>
+      {code !== "USD" && <p className="mt-1.5 text-sm text-dim">Billed in US dollars: ${(usd / 2).toLocaleString("en-US")} and ${(usd / 2).toLocaleString("en-US")}.</p>}
       <fieldset className="mt-5">
         <legend className="sr-only">Show the price in</legend>
         <div className="seg !flex-nowrap">

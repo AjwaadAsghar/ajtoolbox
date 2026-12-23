@@ -23,7 +23,7 @@ const STEPS: [when: string, title: string, text: string][] = [
   ["Day 1", "Demo call", "Twenty minutes on Zoom. You see the LMS working and tell us how your academy runs."],
   ["Week 1", "Your setup", "We set it up on your hosting and domain with your name, logo and colours, and connect Zoom and a way to take fees that works in your country."],
   ["Week 2", "Moving in", "We add your courses, teachers and students, and set up your fee rules."],
-  ["Weeks 2 to 4", "Go live", "A short training for your staff, then your students log in. The LMS is yours from day one."],
+  ["Weeks 2 to 4", "Go live", "A short training for your staff, then your students log in. The LMS is yours from day one, and we support you for the first 30 days."],
 ];
 
 export default function HomePage() {

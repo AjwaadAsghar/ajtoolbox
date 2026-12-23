@@ -122,7 +122,7 @@ export const SETUP_STEPS: [title: string, text: string][] = [
   ["Demo call", "20 minutes on Zoom. We show you the LMS working and learn how your academy runs: subjects, batches, fees and staff."],
   ["Your setup", "Your name, logo and colours on your own domain. We connect your payment method and Zoom, and adjust it to your fee rules."],
   ["Move in", "We add your courses, teachers and students, and train your staff in a short session."],
-  ["Go live", "Your students log in, on your own hosting and domain. It's yours from day one."],
+  ["Go live", "Your students log in, on your own hosting and domain. It's yours from day one, with 30 days of support after launch."],
 ];
 
 export const PRICING = {
@@ -135,6 +135,7 @@ export const PRICING = {
     "Online fee payments through a gateway that works in your country",
     "Your courses, teachers and students moved in",
     "A training session for your staff",
+    "30 days of support after you go live",
   ],
 };
 
@@ -180,7 +181,7 @@ export const LMS_FAQ: { question: string; answer: string }[] = [
   {
     question: "What does it cost?",
     answer:
-      "$1,000, paid once. There is no monthly fee to us and no per-student fee. The LMS runs on your own hosting and domain, which you pay your provider for directly.",
+      "$1,000, paid once: half to start and half when you go live. There is no monthly fee to us and no per-student fee. It includes 30 days of support after launch. The LMS runs on your own hosting and domain, which you pay your provider for directly.",
   },
   {
     question: "Do we need our own hosting and domain?",
