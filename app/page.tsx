@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandPreview } from "@/components/home/BrandPreview";
+import { FeatureExplorer } from "@/components/home/FeatureExplorer";
 import { HeroMark } from "@/components/home/HeroMark";
 import { Messages } from "@/components/home/Messages";
 import { LMS_FAQ, PRICING } from "@/components/lms/content";
@@ -15,15 +16,6 @@ export const metadata = buildMetadata({
   path: "/",
   absoluteTitle: true,
 });
-
-const FEATURES: [title: string, items: string[]][] = [
-  ["Live classes", ["Zoom meetings created for you", "Attendance taken from Zoom", "One device per join link", "Several batches in one class"]],
-  ["Recordings and notes", ["Recordings in chapter folders", "Notes and books in the browser", "Topical and yearly past papers", "Share content across courses"]],
-  ["Tests", ["Timed MCQs, marked instantly", "A whole test uploaded from Word", "Quizzes and assignments", "Checked copies sent back"]],
-  ["Fees", ["Monthly fee schedules", "Online payment or receipt upload", "Free months, waivers and coupons", "Reminders for overdue fees"]],
-  ["Parents", ["A login linked to each child", "Attendance after every class", "Fees paid and due", "A direct line to the academy"]],
-  ["Running the academy", ["Roles for owner, teachers, TAs and front desk", "Sign-ups and enrolments", "Excel and PDF exports", "Works on any phone"]],
-];
 
 const STEPS: [when: string, title: string, text: string][] = [
   ["Day 1", "Demo call", "Twenty minutes on Zoom. You see the LMS working and tell us how your academy runs."],
@@ -95,18 +87,7 @@ export default function HomePage() {
             The owner, teachers, assistants, front desk, students and parents each get their own view, and only see what they should.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-3">
-          {FEATURES.map(([title, items]) => (
-            <div key={title} className="feature-group">
-              <h3 className="text-lg sm:text-xl">{title}</h3>
-              <ul className="mt-4 space-y-2 text-[0.95rem] leading-snug text-muted sm:text-[1.02rem] sm:leading-relaxed">
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <FeatureExplorer />
       </section>
 
       {/* Proof */}
@@ -156,35 +137,42 @@ export default function HomePage() {
 
       {/* Pricing */}
       <section id="pricing" className="container-x mt-32 scroll-mt-20 sm:mt-40">
-        <h2 className="h-section max-w-4xl">One price to set up. One small monthly fee.</h2>
-        <div className="mt-14 grid gap-x-16 gap-y-16 lg:grid-cols-2">
-          {[
-            { figure: "$1,000", lead: "", label: "once, for setup", plan: PRICING.setup },
-            { figure: "$99", lead: "from", label: "a month for hosting and support", plan: PRICING.monthly },
-          ].map(({ figure, lead, label, plan }) => (
-            <div key={figure}>
-              <p className="flex items-baseline gap-3">
-                {lead && <span className="text-lg text-muted">{lead}</span>}
-                <span className="price-figure">{figure}</span>
-              </p>
-              <p className="mt-4 text-lg text-muted">{label}</p>
-              <ul className="mt-8 border-t border-line">
-                {plan.includes.map((item) => (
-                  <li key={item} className="border-b border-line py-3.5 leading-relaxed">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mb-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <h2 className="h-section">Simple pricing.</h2>
+          <p className="max-w-md text-lg leading-relaxed text-muted">One setup fee, then a small monthly fee. No per-student fees, so the price stays the same as you grow.</p>
         </div>
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-surface px-7 py-6">
-          <p className="max-w-xl text-lg">
-            No per-student fees. Grow from 50 students to 2,000 and the price stays the same.
-          </p>
-          <Link href="#book" className="btn-primary h-[3.25rem] px-7 text-base">
-            Book a 20-minute demo
-          </Link>
+        <div className="price-card">
+          <div className="grid md:grid-cols-2">
+            {[
+              { name: "Setup", amount: "$1,000", unit: "one time", text: "Everything it takes to get your academy live.", plan: PRICING.setup },
+              { name: "Hosting and support", amount: "$99", unit: "a month, from", text: "Keeping it running, safe and improving.", plan: PRICING.monthly },
+            ].map(({ name, amount, unit, text, plan }, i) => (
+              <div key={name} className={`p-8 sm:p-11 ${i ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
+                <p className="font-medium">{name}</p>
+                <p className="mt-5 flex items-baseline gap-2.5">
+                  <span className="price-amount">{amount}</span>
+                  <span className="text-muted">{unit}</span>
+                </p>
+                <p className="mt-3 text-muted">{text}</p>
+                <ul className="mt-8 space-y-3">
+                  {plan.includes.map((item) => (
+                    <li key={item} className="flex gap-3 leading-snug">
+                      <svg className="price-tick" viewBox="0 0 40 32" aria-hidden="true">
+                        <path d="M3 17 C 8 21, 11 25, 14 29 C 20 18, 28 9, 37 3" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-5 border-t border-line bg-ink/60 px-8 py-6 sm:px-11">
+            <p className="text-muted">Large new features are quoted before any work starts.</p>
+            <Link href="#book" className="btn-primary">
+              Book a 20-minute demo
+            </Link>
+          </div>
         </div>
       </section>
 

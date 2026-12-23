@@ -8,7 +8,7 @@ export function Header() {
         <Link href="/" prefetch={false} className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-on-light.png" alt="" width={173} height={256} className="h-7 w-auto" />
-          <span className="text-[1.05rem] font-bold tracking-[-0.02em] [font-variation-settings:'wdth'_112]">AJ Toolbox</span>
+          <span className="text-[1.05rem] font-bold tracking-[-0.02em] ">AJ Toolbox</span>
         </Link>
         <ul className="hidden items-center gap-8 text-[0.95rem] md:flex">
           {mainNav.map((item) => (

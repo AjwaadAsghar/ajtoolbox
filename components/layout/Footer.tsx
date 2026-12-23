@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="mt-32 border-t border-line">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="max-w-sm">
-          <p className="text-lg font-bold tracking-[-0.02em] [font-variation-settings:'wdth'_112]">AJ Toolbox</p>
+          <p className="text-lg font-bold tracking-[-0.02em] ">AJ Toolbox</p>
           <p className="mt-3 leading-relaxed text-muted">An LMS for tuition academies, set up under your own name and domain.</p>
           <div className="mt-5 flex flex-col gap-1.5 text-sm">
             <a href={`mailto:${site.email}`} className="w-fit underline decoration-line underline-offset-4 hover:decoration-pen">

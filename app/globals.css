@@ -67,18 +67,18 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
-  /* Headlines: expanded and heavy, set tight. Body stays at normal width. */
+  /* Headlines: normal width, semibold, set tight. */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-variation-settings: "wdth" 118;
-    font-weight: 780;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
+    font-variation-settings: "wdth" 100;
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1;
     text-wrap: balance;
   }
   h3, h4 {
     font-variation-settings: "wdth" 100;
-    font-weight: 620;
+    font-weight: 580;
     letter-spacing: -0.015em;
     line-height: 1.2;
   }
@@ -454,9 +454,9 @@ html[data-theme="dark"] .logo-dark { display: block; }
 
 /* ---------- Hero headline, corrected in red pen ---------- */
 .hero-h1 {
-  font-size: clamp(1.7rem, 8.5vw, 7.2rem);
-  font-variation-settings: "wdth" 116;
-  font-weight: 820;
+  font-size: clamp(2rem, 9.6vw, 8rem);
+  font-variation-settings: "wdth" 100;
+  font-weight: 640;
   letter-spacing: -0.045em;
   line-height: 0.92;
   text-wrap: initial;
@@ -559,7 +559,7 @@ html[data-theme="dark"] .logo-dark { display: block; }
 }
 .bp-input:hover { border-color: rgb(14 26 71 / 0.3); }
 .bp-swatch {
-  position: relative; display: block; width: 2.3rem; height: 2.3rem; border-radius: 999px;
+  position: relative; display: block; width: 2rem; height: 2rem; border-radius: 999px;
   background: var(--c); cursor: pointer;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
   transition: transform 0.4s var(--ease-out-expo), box-shadow 0.3s;
@@ -628,3 +628,80 @@ html[data-theme="dark"] .logo-dark { display: block; }
   background: var(--color-pen); transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-out-expo);
 }
 .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---------- Feature explorer ---------- */
+.fx-roles { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.3rem; border-radius: 999px; background: var(--color-ink-2); width: fit-content; }
+.fx-role {
+  display: inline-flex; align-items: center; gap: 0.5rem; height: 2.6rem; padding-inline: 1.1rem; border-radius: 999px;
+  font-size: 0.95rem; color: var(--color-muted); cursor: pointer;
+  transition: background-color 0.35s var(--ease-out-expo), color 0.35s, box-shadow 0.35s;
+}
+.fx-role:hover { color: var(--color-fg); }
+.fx-role[aria-checked="true"] { background: #fff; color: var(--color-fg); box-shadow: 0 1px 2px rgb(14 26 71 / 0.08), 0 4px 14px -6px rgb(14 26 71 / 0.25); }
+.fx-count { min-width: 1.4rem; padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.75rem; text-align: center; background: rgb(14 26 71 / 0.07); }
+.fx-role[aria-checked="true"] .fx-count { background: var(--color-pen); color: #fff; }
+.fx-blurb { animation: fx-blurb 0.5s var(--ease-out-expo) both; }
+@keyframes fx-blurb { from { opacity: 0; transform: translate3d(0, 6px, 0); } }
+
+.fx-group { position: relative; padding-top: 1.1rem; transition: opacity 0.5s; }
+.fx-rule { position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--color-fg); transform-origin: left; }
+.fx-group[data-empty] { opacity: 0.45; }
+
+.fx-item {
+  position: relative; display: flex; align-items: flex-start; gap: 0.55rem;
+  font-size: 0.95rem; line-height: 1.35; color: var(--color-muted);
+  transition: color 0.45s var(--d, 0ms), opacity 0.45s var(--d, 0ms), transform 0.55s var(--ease-out-expo) var(--d, 0ms);
+}
+@media (width >= 40rem) { .fx-item { font-size: 1.02rem; } }
+/* The tick takes no room until a role is chosen, then draws itself in */
+.fx-tick { width: 0; height: 1.05em; flex: none; margin-top: 0.12em; overflow: visible; transition: width 0.45s var(--ease-out-expo) var(--d, 0ms); }
+.fx-tick path { fill: none; stroke: var(--color-pen); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0ms) + 120ms); }
+.fx:not([data-role="all"]) .fx-item[data-on="true"] { color: var(--color-fg); }
+.fx:not([data-role="all"]) .fx-item[data-on="true"] .fx-tick { width: 1.15em; }
+.fx:not([data-role="all"]) .fx-item[data-on="true"] .fx-tick path { stroke-dashoffset: 0; }
+.fx-item[data-on="false"] { opacity: 0.3; transform: translate3d(0.35rem, 0, 0); }
+
+/* Scroll in: the rule draws across, then the items follow */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-rule { animation: fx-rule linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+    .fx-group ul { animation: fx-in linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+  }
+}
+@keyframes fx-rule { from { transform: scaleX(0); } }
+@keyframes fx-in { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+
+/* ---------- Brand preview controls ---------- */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 0.8rem; background: var(--color-ink-2); }
+.seg-opt {
+  display: inline-flex; align-items: center; height: 2.35rem; padding-inline: 0.95rem; border-radius: 0.6rem;
+  font-size: 0.92rem; color: var(--color-muted); cursor: pointer;
+  transition: background-color 0.35s var(--ease-out-expo), color 0.3s, box-shadow 0.35s;
+}
+.seg-opt:hover { color: var(--color-fg); }
+.seg-opt:has(input:checked) { background: #fff; color: var(--color-fg); box-shadow: 0 1px 2px rgb(14 26 71 / 0.08), 0 4px 12px -6px rgb(14 26 71 / 0.25); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-pen); outline-offset: 2px; }
+.bp-upload {
+  display: inline-flex; align-items: center; height: 2.6rem; padding-inline: 1.1rem; border-radius: 0.7rem;
+  border: 1px dashed rgb(14 26 71 / 0.3); background: #fff; font-size: 0.92rem; cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.bp-upload:hover { border-color: var(--color-fg); }
+.bp-upload:has(input:focus-visible) { outline: 2px solid var(--color-pen); outline-offset: 2px; }
+.bp-logo--img { object-fit: contain; padding: 4px; background: #fff; }
+.bp-swap { animation: bp-swap 0.55s var(--ease-out-expo) both; }
+@keyframes bp-swap { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
+.bp-bar-fill { background: var(--brand); transform-origin: left; animation: bp-fill 0.9s var(--ease-out-expo) 0.15s both; }
+@keyframes bp-fill { from { transform: scaleX(0); } }
+.bp-btn { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bp-month { padding: 8px 0; border-radius: 8px; background: #f0f1f5; color: #6b7290; }
+.bp-month--paid { background: color-mix(in srgb, var(--brand) 12%, #fff); color: color-mix(in srgb, var(--brand) 80%, #0e1a47); }
+
+/* ---------- Pricing ---------- */
+.price-card {
+  overflow: hidden; border-radius: 1.5rem; background: #fff;
+  box-shadow: 0 0 0 1px rgb(14 26 71 / 0.07), 0 30px 60px -40px rgb(14 26 71 / 0.4);
+}
+.price-amount { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.price-tick { width: 1rem; height: 0.8rem; flex: none; margin-top: 0.35rem; }
+.price-tick path { fill: none; stroke: var(--color-pen); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
