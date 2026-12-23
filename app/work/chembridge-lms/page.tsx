@@ -2,17 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { FeatureTabs } from "@/components/lms/FeatureTabs";
-import {
-  AttendanceMock,
-  BrowserFrame,
-  BulkUploadMock,
-  CourseContentMock,
-  FeesMock,
-  GuardianMock,
-  McqMock,
-  PhoneFrame,
-  StudentDashboardMock,
-} from "@/components/lms/Mocks";
+import { BEFORE_AFTER, SETUP_STEPS as STEPS, TABS } from "@/components/lms/content";
+import { AttendanceMock, BrowserFrame, GuardianMock, McqMock, PhoneFrame, StudentDashboardMock } from "@/components/lms/Mocks";
 import { Scaled } from "@/components/lms/Scaled";
 import { ContactCta } from "@/components/studio/Sections";
 import { Reveal } from "@/components/ui/Reveal";
@@ -31,112 +22,6 @@ const FACTS = [
   ["6", "roles", "From the owner down to teaching assistants."],
   ["10", "content types", "Classes, recordings, notes, books, papers, tests and more."],
   ["370+", "updates", "Shipped since we started building in August 2026."],
-];
-
-const BEFORE_AFTER = [
-  ["Class links forwarded to friends", "Each join link works on one device, and attendance comes straight from Zoom."],
-  ["Fees chased one message at a time", "Monthly fee schedules, online payments, bank receipts approved in one click, overdue reminders."],
-  ["Parents calling to ask how it's going", "A parent portal with attendance and fees for every child, plus a direct feedback line."],
-  ["Notes scattered across chats and drives", "Every recording, note, book and past paper in chapter folders, searchable, in one place."],
-];
-
-type Feature = [title: string, text: string];
-
-const TABS: { label: string; intro: string; features: Feature[]; visual: React.ReactNode }[] = [
-  {
-    label: "Teachers",
-    intro: "Teachers teach. The LMS handles the admin around every class.",
-    features: [
-      ["Classes created in Zoom for you", "Schedule a class in the LMS and the Zoom meeting is made automatically. No links to copy and paste."],
-      ["Automatic attendance", "When class ends, attendance is pulled from Zoom: present, late and absent, with join and leave times."],
-      ["Group classes", "Teach several batches or levels in one live class, with attendance kept per course."],
-      ["Their own courses", "Recordings, notes, books, past papers and tests, organised in chapter folders."],
-      ["Marking", "Grade assignments and send back checked copies to each student."],
-      ["Doubts", "Answer students' questions on the course, in one place."],
-    ],
-    visual: (
-      <BrowserFrame>
-        <Scaled width={760} height={490} label="Attendance synced from Zoom after a live class (sample data)">
-          <AttendanceMock />
-        </Scaled>
-      </BrowserFrame>
-    ),
-  },
-  {
-    label: "Teacher's assistants",
-    intro: "TAs take work off the teacher's plate, with access only to what they need.",
-    features: [
-      ["Write tests", "Create MCQ tests, quizzes and assignments for the courses they're assigned to."],
-      ["Tests from Word", "Write questions in a Word template and upload a whole test at once."],
-      ["Upload content", "Add recordings, notes and past papers to the right chapter folder."],
-      ["Help with marking", "Check submissions and return marked copies."],
-      ["No access to fees", "TAs never see payments, fee records or other teachers' courses."],
-    ],
-    visual: (
-      <BrowserFrame>
-        <Scaled width={760} height={560} label="Uploading an MCQ test from a Word document (sample data)">
-          <BulkUploadMock />
-        </Scaled>
-      </BrowserFrame>
-    ),
-  },
-  {
-    label: "Students",
-    intro: "Everything for their course in one place, on a laptop or a phone.",
-    features: [
-      ["One-tap live classes", "A banner appears the moment class starts. Tap once to join."],
-      ["Recordings", "Organised by chapter, with resume where you left off."],
-      ["Notes and books", "Read in the browser, no downloads to lose."],
-      ["Past papers", "Topical and yearly papers, filtered by chapter and year."],
-      ["Tests and assignments", "MCQs marked instantly; assignments returned with checked copies."],
-      ["Fees and notifications", "See what's paid and due, pay online, and get alerts for new content."],
-    ],
-    visual: (
-      <BrowserFrame>
-        <Scaled width={1180} height={760} label="Course recordings page, organised into chapter folders (sample data)">
-          <CourseContentMock />
-        </Scaled>
-      </BrowserFrame>
-    ),
-  },
-  {
-    label: "Parents",
-    intro: "Parents see what they need without calling the academy.",
-    features: [
-      ["Their own login", "Parents are linked to each of their children."],
-      ["Attendance", "Per course and per class, updated as soon as class ends."],
-      ["Fees", "Which months are paid, pending or due."],
-      ["Feedback", "A direct line to the academy, logged for staff."],
-    ],
-    visual: (
-      <div className="mx-auto max-w-[20rem]">
-        <PhoneFrame>
-          <Scaled width={380} height={780} label="Parent portal on a phone showing attendance and fees (sample data)">
-            <GuardianMock />
-          </Scaled>
-        </PhoneFrame>
-      </div>
-    ),
-  },
-  {
-    label: "Owner and front desk",
-    intro: "The business side of the academy, without a spreadsheet.",
-    features: [
-      ["Online payments", "Card and bank payments through PayFast, or bank transfer with a receipt to approve."],
-      ["Fee rules", "Monthly fees, free months, waivers, sponsored students and coupon codes."],
-      ["Enrolment", "Sign-ups, enrolments and follow-up for students who never finished signing up."],
-      ["Dashboard", "Students, courses, upcoming classes and fees collected at a glance."],
-      ["Staff and roles", "Add teachers, TAs and assistants, and decide what each can see."],
-      ["Reports", "Student lists to Excel, student profiles to PDF, and usage analytics."],
-    ],
-    visual: (
-      <BrowserFrame>
-        <Scaled width={1180} height={760} label="Orders page with PayFast and bank transfer payments to review (sample data)">
-          <FeesMock />
-        </Scaled>
-      </BrowserFrame>
-    ),
-  },
 ];
 
 const ROLES: [role: string, who: string, can: string][] = [
@@ -164,18 +49,11 @@ const ALL_IN_ONE: [string, string, string[]][] = [
   ["cog", "Running it safely", ["No shared student logins", "Permissions enforced in the database", "Excel and PDF exports", "Usage and storage analytics", "Built for phones first"]],
 ];
 
-const STEPS = [
-  ["Discovery call", "We learn how your academy runs: subjects, batches, classes, fees, staff and what's slowing you down today."],
-  ["Scope and quote", "We decide together what your LMS needs, and you get a written scope and a fixed quote."],
-  ["Design and build", "Your screens, your branding, your rules. You follow progress on a live preview link every week."],
-  ["Launch and support", "We move your students in, train your staff, and keep improving it as you grow."],
-];
-
 const FAQ = [
   {
-    question: "Is this a ready-made LMS we can buy?",
+    question: "Can we get this LMS for our academy?",
     answer:
-      "No. The Chembridge LMS was built for Chembridge, and this page is a case study of that work. For your academy, we design and build an LMS around your needs: your courses, classes, fees, roles and branding. We bring what we learned here, so you don't start from zero, but the result is yours.",
+      "Yes. We set up the same platform for your academy, with your name, logo, colours and your own domain (for example lms.youracademy.com). Then we adjust it to how you teach: your courses, batches, fee rules and payment methods. Setup is $1,000 one time, and hosting, updates and support are from $99 a month.",
   },
   {
     question: "Can you build one for any kind of academy or school?",
@@ -190,7 +68,7 @@ const FAQ = [
   {
     question: "Can students pay online?",
     answer:
-      "If you want them to. Chembridge uses PayFast for card and bank payments plus bank transfers with receipt upload. We set up whatever payment methods suit your academy and your country.",
+      "If you want them to. Chembridge uses PayFast for card and bank payments plus bank transfers with receipt upload. For academies in the Gulf we connect a gateway that works in your country, such as Stripe, Tap or Telr, or keep bank transfers with receipt upload.",
   },
   {
     question: "Do we have to use Zoom?",
@@ -204,7 +82,7 @@ const FAQ = [
   {
     question: "How much does it cost?",
     answer:
-      "It depends on what you need. After a discovery call you get a written scope and a fixed quote, plus a clear monthly price if you want us to host and support it.",
+      "Setup is $1,000 one time: your branding, your domain, payments, your courses and students moved in, and staff training. After that, hosting, backups, updates and support are from $99 a month. Big new features are quoted separately before any work starts.",
   },
 ];
 
@@ -470,11 +348,11 @@ export default function LmsPage() {
       <section id="for-you" className="container-x mt-28 sm:mt-36">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
           <Reveal>
-            <h2 className="text-[clamp(2.4rem,4.6vw,4rem)]">Want something like this? We&apos;ll build it around you.</h2>
+            <h2 className="text-[clamp(2.4rem,4.6vw,4rem)]">Want this for your academy? We&apos;ll set it up around you.</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted">
-              This LMS was built for how Chembridge works. Every tuition academy, coaching centre and school works differently, so we
-              don&apos;t sell a ready-made copy. We design and build an LMS around your subjects, classes, fees, staff and students,
-              bringing everything we learned building Chembridge.
+              You get the same platform, under your own name and on your own domain, adjusted to how your academy works: your
+              subjects, batches, fees, staff and students. It isn&apos;t a shared website with every academy on it. Yours runs on its own
+              hosting and its own database.
             </p>
             <Link href="#talk" className="btn-primary mt-8">
               Talk about your academy

@@ -4,15 +4,17 @@
 export const site = {
   name: "AJ Toolbox",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ajtoolbox.com").replace(/\/$/, ""),
-  tagline: "Websites, software and AI automation.",
+  tagline: "Your academy's own LMS.",
   description:
-    "AJ Toolbox is an independent studio that designs and builds websites, custom software and AI automations for businesses, from first sketch to launch and beyond.",
+    "AJ Toolbox sets up a complete LMS for tuition academies, under your own name and domain: live Zoom classes with automatic attendance, recordings, tests, online fees and a parent portal.",
   author: {
     name: "Ajwaad Asghar",
     studio: "AJ Toolbox",
     url: "https://ajwaadasghar.com",
   },
   email: "ajwaadasghar@gmail.com",
+  /** WhatsApp number in international format, digits only (e.g. "971501234567"). Empty hides every WhatsApp button. */
+  whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, ""),
   twitterHandle: undefined as string | undefined,
   locale: "en_US",
   // Bump when you edit /privacy.
@@ -22,13 +24,18 @@ export const site = {
 export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 
 export const mainNav = [
-  { href: "/services", label: "Services" },
-  { href: "/work", label: "Work" },
-  { href: "/cursed-hamster", label: "Products" },
-  { href: "/about", label: "About" },
+  { href: "/#features", label: "Features" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/work/chembridge-lms", label: "Case study" },
+  { href: "/#faq", label: "FAQ" },
 ] as const;
 
+/** wa.me link with an optional prefilled message, or null when no number is set. */
+export const whatsappUrl = (text = "Hi, I'd like to see a demo of the LMS for my academy.") =>
+  site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : null;
+
 export const footerNav = [
+  { href: "/work/chembridge-lms", label: "LMS case study" },
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },

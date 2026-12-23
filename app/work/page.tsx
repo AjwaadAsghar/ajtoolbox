@@ -20,7 +20,7 @@ export default function WorkPage() {
       <div className="container-x mt-20">
         <WorkGrid />
       </div>
-      <ContactCta />
+      <ContactCta title="Have a project in mind? Let's talk." intro="Pick a time for a free consultation and it lands straight in our calendar. Prefer to write? Message us and you'll hear back within one working day." />
     </>
   );
 }

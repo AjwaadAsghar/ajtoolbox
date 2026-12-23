@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/data/work";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 import { CalendlyEmbed } from "./CalendlyEmbed";
 
 export function SectionHead({
@@ -74,8 +74,8 @@ export function ServiceList() {
 export function ContactCta({
   id = "book",
   eyebrow = "Next step",
-  title = "Have a project in mind? Let's talk.",
-  intro = "Pick a time for a free consultation and it lands straight in our calendar. Prefer to write? Email us and you'll hear back within one working day.",
+  title = "See the LMS with your academy in mind.",
+  intro = "Pick a time for a free 20-minute demo on Zoom. We'll show you the LMS working and talk about what your academy needs. Prefer to write? Message us and you'll hear back within one working day.",
 }: {
   id?: string;
   eyebrow?: string;
@@ -93,7 +93,16 @@ export function ContactCta({
               <p className="mt-6 max-w-md text-lg leading-relaxed opacity-70">{intro}</p>
             </div>
 
-            <div>
+            <div className="space-y-3">
+              {whatsappUrl() && (
+                <a href={whatsappUrl()!} target="_blank" rel="noopener" className="group flex items-center justify-between rounded-2xl bg-ink px-6 py-5 text-fg transition-opacity hover:opacity-90">
+                  <span>
+                    <span className="block text-sm opacity-60">Chat on WhatsApp</span>
+                    <span className="mt-1 block text-lg font-medium">+{site.whatsapp}</span>
+                  </span>
+                  <span className="text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
+                </a>
+              )}
               <a href={`mailto:${site.email}`} className="group flex items-center justify-between rounded-2xl border border-ink/15 px-6 py-5 transition-colors hover:bg-ink/5">
                 <span>
                   <span className="block text-sm opacity-60">Email us</span>

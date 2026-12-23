@@ -18,23 +18,16 @@ export function Header() {
         <ul className="hidden items-center gap-1 rounded-full bg-surface-2/80 p-1 backdrop-blur-xl md:flex">
           {mainNav.map((item) => (
             <li key={item.href}>
-              {item.href === "/cursed-hamster" ? (
-                // Separate app behind a rewrite: needs a full page load.
-                <a href={item.href} className={pill}>
-                  {item.label}
-                </a>
-              ) : (
-                <Link href={item.href} className={pill}>
-                  {item.label}
-                </Link>
-              )}
+              <Link href={item.href} className={pill}>
+                {item.label}
+              </Link>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/contact" className="inline-flex h-10 items-center rounded-full bg-fg px-5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-ink">
-            Start a project
+          <Link href="/#book" className="inline-flex h-10 items-center rounded-full bg-fg px-5 text-sm font-medium text-ink transition-colors hover:bg-accent hover:text-accent-ink">
+            Book a demo
           </Link>
         </div>
       </nav>

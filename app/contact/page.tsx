@@ -4,8 +4,8 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Contact",
-  description: "Book a free consultation with AJ Toolbox: websites, custom software and AI automation.",
+  title: "Book a demo",
+  description: "Book a free 20-minute demo of the AJ Toolbox LMS for your academy, or message us on WhatsApp or email.",
   path: "/contact",
 });
 
@@ -13,8 +13,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Book a call."
-        intro="Pick a time for a free consultation. It goes straight into our calendar, no forms and no back-and-forth."
+        title="Book a demo."
+        intro="Pick a time for a free 20-minute demo on Zoom. It goes straight into our calendar, no forms and no back-and-forth."
       />
       <div className="container-x mt-20 grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <CalendlyEmbed />
@@ -32,8 +32,8 @@ export default function ContactPage() {
             <p className="eyebrow mb-2">What happens next</p>
             <ol className="space-y-2 text-sm text-muted">
               <li>1. Pick a slot that suits you.</li>
-              <li>2. We talk through the project on the call.</li>
-              <li>3. A written scope and fixed quote within a few days.</li>
+              <li>2. We show you the LMS and learn how your academy runs.</li>
+              <li>3. If it fits, your LMS is usually live in two to four weeks.</li>
             </ol>
           </div>
         </aside>

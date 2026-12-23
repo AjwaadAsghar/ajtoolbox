@@ -58,7 +58,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
-      <ContactCta />
+      <ContactCta title="Have a project in mind? Let's talk." intro="Pick a time for a free consultation and it lands straight in our calendar. Prefer to write? Message us and you'll hear back within one working day." />
     </>
   );
 }
