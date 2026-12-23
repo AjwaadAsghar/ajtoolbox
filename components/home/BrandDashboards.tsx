@@ -10,9 +10,9 @@ import { useId } from "react";
 
 export type Curriculum = { label: string; year: string; courses: readonly string[]; topics: readonly string[] };
 
-const INK = "#0e1a47";
-const MUTED = "#6b7290";
-const LINE = "#e6e8f0";
+export const INK = "#0e1a47";
+export const MUTED = "#6b7290";
+export const LINE = "#e6e8f0";
 
 /* ---------------------------------------------------------------- chart primitives */
 
@@ -33,7 +33,7 @@ function smooth(pts: Pt[]) {
   return d;
 }
 
-function AreaChart({
+export function AreaChart({
   data,
   compare,
   labels,
@@ -102,7 +102,7 @@ function AreaChart({
   );
 }
 
-function Sparkline({ data, w = 96, h = 30 }: { data: number[]; w?: number; h?: number }) {
+export function Sparkline({ data, w = 96, h = 30 }: { data: number[]; w?: number; h?: number }) {
   const lo = Math.min(...data);
   const hi = Math.max(...data);
   const pts = data.map((v, i) => [(i * w) / (data.length - 1), h - 3 - ((v - lo) / (hi - lo || 1)) * (h - 6)] as Pt);
@@ -114,7 +114,7 @@ function Sparkline({ data, w = 96, h = 30 }: { data: number[]; w?: number; h?: n
   );
 }
 
-function Ring({ value, size = 112, stroke = 11, children }: { value: number; size?: number; stroke?: number; children?: React.ReactNode }) {
+export function Ring({ value, size = 112, stroke = 11, children }: { value: number; size?: number; stroke?: number; children?: React.ReactNode }) {
   const r = (size - stroke) / 2;
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
@@ -127,11 +127,11 @@ function Ring({ value, size = 112, stroke = 11, children }: { value: number; siz
   );
 }
 
-function Delta({ children, down }: { children: React.ReactNode; down?: boolean }) {
+export function Delta({ children, down }: { children: React.ReactNode; down?: boolean }) {
   return <span className={`bp-delta ${down ? "bp-delta--down" : ""}`}>{children}</span>;
 }
 
-function Card({ title, aside, className = "", children }: { title?: string; aside?: React.ReactNode; className?: string; children: React.ReactNode }) {
+export function Card({ title, aside, className = "", children }: { title?: string; aside?: React.ReactNode; className?: string; children: React.ReactNode }) {
   return (
     <div className={`bp-card ${className}`}>
       {title && (
@@ -145,7 +145,7 @@ function Card({ title, aside, className = "", children }: { title?: string; asid
   );
 }
 
-function Kpi({ label, value, note, spark, delta }: { label: string; value: string; note: string; spark?: number[]; delta?: string }) {
+export function Kpi({ label, value, note, spark, delta }: { label: string; value: string; note: string; spark?: number[]; delta?: string }) {
   return (
     <div className="bp-card !py-3.5">
       <div className="flex items-center justify-between">
@@ -165,7 +165,7 @@ function Kpi({ label, value, note, spark, delta }: { label: string; value: strin
   );
 }
 
-function Header({ date, title, children }: { date: string; title: string; children?: React.ReactNode }) {
+export function Header({ date, title, children }: { date: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="flex items-end justify-between gap-6">
       <div>
@@ -179,7 +179,7 @@ function Header({ date, title, children }: { date: string; title: string; childr
   );
 }
 
-function Bell({ count }: { count: number }) {
+export function Bell({ count }: { count: number }) {
   return (
     <span className="bp-icon-btn relative">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -190,7 +190,7 @@ function Bell({ count }: { count: number }) {
   );
 }
 
-function Avatar({ text, i = 0, size = 26 }: { text: string; i?: number; size?: number }) {
+export function Avatar({ text, i = 0, size = 26 }: { text: string; i?: number; size?: number }) {
   const mix = [88, 62, 40, 24][i % 4];
   return (
     <span
@@ -217,7 +217,7 @@ const heat = Array.from({ length: 18 * 5 }, (_, i) => {
   return r === 0 ? 3 : r === 7 || r === 15 ? 2 : r === 4 ? 0 : 1;
 });
 
-export function StudentView({ cur }: { cur: Curriculum }) {
+export function StudentView({ cur, go }: { cur: Curriculum; go?: (page: string) => void }) {
   return (
     <>
       <Header date="Thursday, 12 March" title="Welcome back, Sara.">
@@ -242,7 +242,9 @@ export function StudentView({ cur }: { cur: Curriculum }) {
             ))}
           </span>
           <span className="text-[12px] opacity-85">38 classmates in</span>
-          <span className="bp-join !ml-2">Join class</span>
+          <button type="button" className="bp-join !ml-2" onClick={() => go?.("Live classes")}>
+            Join class
+          </button>
         </span>
       </div>
 
@@ -274,7 +276,7 @@ export function StudentView({ cur }: { cur: Curriculum }) {
               </span>
             </Ring>
             <ul className="flex-1 space-y-3">
-              {cur.courses.map((c, i) => (
+              {cur.courses.slice(0, 2).map((c, i) => (
                 <li key={c}>
                   <div className="flex justify-between text-[11.5px]">
                     <span className="truncate pr-2">{c.split(" ").slice(-2).join(" ")}</span>
@@ -313,7 +315,7 @@ export function StudentView({ cur }: { cur: Curriculum }) {
           <ol className="bp-timeline">
             {[
               ["Today, 7:00 pm", `${cur.courses[1]}: chapter 4 test`, "Test", true],
-              ["Saturday, 4:00 pm", `${cur.courses[2]}: ${cur.topics[2]}`, "Class", false],
+              ["Saturday, 4:00 pm", `${cur.courses[1]}: ${cur.topics[1]}`, "Class", false],
               ["Sunday", `New recording: ${cur.topics[0]}, part 2`, "Recording", false],
             ].map(([when, what, tag, hot]) => (
               <li key={what as string} className={hot ? "is-hot" : ""}>
@@ -335,7 +337,7 @@ export function StudentView({ cur }: { cur: Curriculum }) {
 
 /* ---------------------------------------------------------------- parent */
 
-export function ParentView({ cur }: { cur: Curriculum }) {
+export function ParentView({ cur, go }: { cur: Curriculum; go?: (page: string) => void }) {
   const months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
   const sara = [71, 74, 72, 78, 81, 84];
   const cls = [68, 69, 70, 69, 71, 72];
@@ -418,7 +420,9 @@ export function ParentView({ cur }: { cur: Curriculum }) {
                 April fees
               </p>
               <p className="text-[15px] font-semibold">Due on the 10th</p>
-              <span className="bp-btn mt-3">Pay April fees</span>
+              <button type="button" className="bp-btn mt-3" onClick={() => go?.("Fees")}>
+                Pay April fees
+              </button>
               <p className="mt-2 text-[11px]" style={{ color: MUTED }}>
                 Receipts download as PDF
               </p>
@@ -446,7 +450,7 @@ export function ParentView({ cur }: { cur: Curriculum }) {
             {[
               [`${cur.courses[0]}: chapter 3`, "17/20", 85],
               [`${cur.courses[1]}: quiz 5`, "9/10", 90],
-              [`${cur.courses[2]}: assignment 2`, "B+", 78],
+              [`${cur.courses[0]}: worksheet 4`, "22/25", 88],
             ].map(([what, score, pct], i) => (
               <li key={what as string} className="flex items-center gap-3 text-[12.5px]">
                 <span className="w-[170px] truncate">{what}</span>
@@ -465,7 +469,7 @@ export function ParentView({ cur }: { cur: Curriculum }) {
 
 /* ---------------------------------------------------------------- teacher */
 
-export function TeacherView({ cur }: { cur: Curriculum }) {
+export function TeacherView({ cur, go }: { cur: Curriculum; go?: (page: string) => void }) {
   const buckets = ["<40", "40s", "50s", "60s", "70s", "80s", "90+"];
   const counts = [2, 3, 6, 11, 14, 9, 5];
   const top = Math.max(...counts);
@@ -475,7 +479,9 @@ export function TeacherView({ cur }: { cur: Curriculum }) {
         <span className="text-[12px]" style={{ color: MUTED }}>
           Next class at 6:00 pm
         </span>
-        <span className="bp-btn !px-4 !py-2">Start class</span>
+        <button type="button" className="bp-btn !px-4 !py-2" onClick={() => go?.("Live classes")}>
+          Start class
+        </button>
         <Bell count={5} />
       </Header>
 
@@ -517,7 +523,7 @@ export function TeacherView({ cur }: { cur: Curriculum }) {
             {[
               ["4:00 pm", `${cur.courses[0]}: ${cur.topics[0]}`, "41 of 46 attended", "done"],
               ["6:00 pm", `${cur.courses[0]}: past paper practice`, "Starts in 1 hour", "next"],
-              ["8:00 pm", `${cur.courses[2]}: ${cur.topics[2]}`, "32 students", "later"],
+              ["8:00 pm", `${cur.courses[0]}, batch B: ${cur.topics[0]}`, "39 students", "later"],
             ].map(([when, what, note, state]) => (
               <li key={when} className={`bp-class bp-class--${state}`}>
                 <span className="w-14 shrink-0 text-[12px] font-semibold">{when}</span>
@@ -528,7 +534,11 @@ export function TeacherView({ cur }: { cur: Curriculum }) {
                   </span>
                 </span>
                 {state === "done" && <span className="bp-tag">Ended</span>}
-                {state === "next" && <span className="bp-btn !px-3 !py-1.5 !text-[11.5px]">Start</span>}
+                {state === "next" && (
+                  <button type="button" className="bp-btn !px-3 !py-1.5 !text-[11.5px]" onClick={() => go?.("Live classes")}>
+                    Start
+                  </button>
+                )}
               </li>
             ))}
           </ul>

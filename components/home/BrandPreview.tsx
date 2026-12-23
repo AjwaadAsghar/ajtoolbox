@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { Scaled } from "@/components/lms/Scaled";
 import { type Curriculum, ParentView, StudentView, TeacherView } from "./BrandDashboards";
+import * as P from "./BrandPages";
 
 const SWATCHES = [
   { name: "Maroon", hex: "#8a1c2b" },
@@ -146,7 +147,7 @@ export function BrandPreview() {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <Segmented name={`${id}-view`} legend="See it as" options={VIEWS} value={view} onChange={setView} />
           <p className="text-sm text-muted">
-            Logging in at <span className="font-semibold text-fg">{domain}</span>
+            <span className="bp-hint">Click around, it works.</span> Logging in at <span className="font-semibold text-fg">{domain}</span>
           </p>
         </div>
         <div className="bp-frame" style={vars}>
@@ -158,20 +159,22 @@ export function BrandPreview() {
             </span>
             <span className="bp-url">{domain}</span>
           </div>
-          <Scaled width={1120} height={700} label={`Sample ${view} view of the LMS for ${shown} at ${domain}`}>
-            <App name={shown} logo={logo} view={view} cur={cur} />
-          </Scaled>
+          <div role="region" aria-label={`Sample ${view} view of the LMS for ${shown}. Click the menu to move around.`}>
+            <Scaled width={1120} height={700}>
+              <App key={view} name={shown} logo={logo} view={view} cur={cur} />
+            </Scaled>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-/** Sidebar items per role: label, icon and an optional count badge. */
+/** Sidebar pages per role: label, icon and an optional count badge. The first is the dashboard. */
 const NAV: Record<View, [label: string, icon: keyof typeof ICONS, badge?: number][]> = {
-  student: [["Dashboard", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Recordings", "play"], ["Tests", "check", 2], ["Fees", "wallet"]],
+  student: [["Dashboard", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Recordings", "play"], ["Tests", "check", 1], ["Fees", "wallet"]],
   parent: [["Overview", "grid"], ["Attendance", "calendar"], ["Results", "chart"], ["Fees", "wallet", 1], ["Messages", "chat", 2]],
-  teacher: [["Today", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Marking", "check", 12], ["Doubts", "chat", 5], ["Students", "users"]],
+  teacher: [["Dashboard", "grid"], ["Courses", "book"], ["Live classes", "video"], ["Students", "users"], ["Sign-ups", "userplus", 4], ["Fees", "wallet"], ["Team", "team"], ["Doubts", "chat", 3]],
 };
 
 const ICONS = {
@@ -184,6 +187,8 @@ const ICONS = {
   calendar: "M4 5h16v16H4zM4 10h16M9 3v4M15 3v4",
   chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
   chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
+  userplus: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6",
+  team: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21v-1a6 6 0 0 1 12 0v1M18 4.5a3 3 0 0 1 0 5.6M20 21v-1a5 5 0 0 0-2.5-4.3",
   users: "M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
 };
 
@@ -195,7 +200,36 @@ function NavIcon({ d }: { d: string }) {
   );
 }
 
+const PAGES: Record<View, Record<string, (p: { cur: Curriculum; go: P.Go }) => React.ReactNode>> = {
+  student: {
+    Dashboard: (p) => <StudentView {...p} />,
+    "My courses": (p) => <P.StudentCourses {...p} />,
+    "Live classes": (p) => <P.StudentLive {...p} />,
+    Recordings: (p) => <P.StudentRecordings {...p} />,
+    Tests: (p) => <P.StudentTests {...p} />,
+    Fees: (p) => <P.StudentFees {...p} />,
+  },
+  parent: {
+    Overview: (p) => <ParentView {...p} />,
+    Attendance: (p) => <P.ParentAttendance {...p} />,
+    Results: (p) => <P.StudentTests {...p} parent />,
+    Fees: (p) => <P.StudentFees {...p} parent />,
+    Messages: (p) => <P.ParentMessages {...p} />,
+  },
+  teacher: {
+    Dashboard: (p) => <TeacherView {...p} />,
+    Courses: (p) => <P.TeacherCourses {...p} />,
+    "Live classes": (p) => <P.TeacherLive {...p} />,
+    Students: (p) => <P.TeacherStudents {...p} />,
+    "Sign-ups": (p) => <P.TeacherSignups {...p} />,
+    Fees: (p) => <P.TeacherFees {...p} />,
+    Team: (p) => <P.TeacherTeam {...p} />,
+    Doubts: (p) => <P.TeacherDoubts {...p} />,
+  },
+};
+
 function App({ name, logo, view, cur }: { name: string; logo: string | null; view: View; cur: Curriculum }) {
+  const [page, setPage] = useState(NAV[view][0][0]);
   const user =
     view === "student"
       ? { initials: "SK", name: "Sara Khan", sub: cur.year }
@@ -215,12 +249,14 @@ function App({ name, logo, view, cur }: { name: string; logo: string | null; vie
           )}
           <span className="bp-name">{name}</span>
         </div>
-        <ul key={view} className="bp-swap mt-9 space-y-1">
-          {NAV[view].map(([n, icon, badge], i) => (
-            <li key={n} className={i === 0 ? "bp-nav bp-nav--on" : "bp-nav"}>
-              <NavIcon d={ICONS[icon]} />
-              <span className="flex-1">{n}</span>
-              {badge && <span className="bp-nav-badge">{badge}</span>}
+        <ul className="bp-swap mt-8 space-y-0.5">
+          {NAV[view].map(([n, icon, badge]) => (
+            <li key={n}>
+              <button type="button" onClick={() => setPage(n)} className={n === page ? "bp-nav bp-nav--on" : "bp-nav"} aria-current={n === page ? "page" : undefined}>
+                <NavIcon d={ICONS[icon]} />
+                <span className="flex-1 text-left">{n}</span>
+                {badge && <span className="bp-nav-badge">{badge}</span>}
+              </button>
             </li>
           ))}
         </ul>
@@ -233,10 +269,8 @@ function App({ name, logo, view, cur }: { name: string; logo: string | null; vie
         </div>
       </aside>
 
-      <main key={view + cur.label} className="bp-main bp-swap">
-        {view === "student" && <StudentView cur={cur} />}
-        {view === "parent" && <ParentView cur={cur} />}
-        {view === "teacher" && <TeacherView cur={cur} />}
+      <main key={page + cur.label} className="bp-main bp-swap">
+        {PAGES[view][page]({ cur, go: setPage })}
       </main>
     </div>
   );
