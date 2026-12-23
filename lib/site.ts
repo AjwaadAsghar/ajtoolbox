@@ -24,10 +24,10 @@ export const site = {
 export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 
 export const mainNav = [
-  { href: "/#features", label: "Features" },
+  { href: "/#preview", label: "Try it" },
+  { href: "/#how", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
-  { href: "/work/chembridge-lms", label: "Case study" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/work/chembridge-lms", label: "Chembridge" },
 ] as const;
 
 /** wa.me link with an optional prefilled message, or null when no number is set. */

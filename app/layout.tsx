@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Geist_Mono, Nanum_Pen_Script } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { Background } from "@/components/layout/Background";
@@ -11,8 +11,10 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 // next/font self-hosts, preloads and size-adjusts fallbacks, so no layout shift on swap.
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+// One family at two widths: expanded and heavy for headlines, normal for reading.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+// The teacher's red pen. Only for short handwritten corrections.
+const pen = Nanum_Pen_Script({ subsets: ["latin"], weight: "400", variable: "--font-pen", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false });
 
 export const metadata: Metadata = {
@@ -31,23 +33,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ed",
-  colorScheme: "light dark",
+  themeColor: "#f4f5f7",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
-      <head>
-        {/* Apply the saved or system theme before first paint (no flash) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t!=="dark")t="light";document.documentElement.dataset.theme=t}catch(e){}`,
-          }}
-        />
-      </head>
+    <html lang="en" data-theme="light" className={`${sans.variable} ${pen.variable} ${mono.variable}`}>
       <body className="min-h-dvh">
         <a
           href="#main"

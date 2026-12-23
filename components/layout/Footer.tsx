@@ -1,47 +1,59 @@
 import Link from "next/link";
-import { services } from "@/data/work";
-import { footerNav, site } from "@/lib/site";
+import { footerNav, mainNav, site, whatsappUrl } from "@/lib/site";
 
 export function Footer() {
+  const wa = whatsappUrl();
   return (
-    <footer className="mt-32 overflow-hidden border-t border-line">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-32 border-t border-line">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="max-w-sm">
-          <p className="text-sm leading-relaxed text-muted">{site.description}</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="mt-5 inline-block text-sm underline decoration-line underline-offset-4 hover:decoration-accent-deep"
-          >
-            {site.email}
-          </a>
+          <p className="text-lg font-bold tracking-[-0.02em] [font-variation-settings:'wdth'_112]">AJ Toolbox</p>
+          <p className="mt-3 leading-relaxed text-muted">An LMS for tuition academies, set up under your own name and domain.</p>
+          <div className="mt-5 flex flex-col gap-1.5 text-sm">
+            <a href={`mailto:${site.email}`} className="w-fit underline decoration-line underline-offset-4 hover:decoration-pen">
+              {site.email}
+            </a>
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener" className="w-fit underline decoration-line underline-offset-4 hover:decoration-pen">
+                WhatsApp +{site.whatsapp}
+              </a>
+            )}
+          </div>
         </div>
-        <nav aria-label="Services">
-          <p className="eyebrow mb-4">Services</p>
+        <nav aria-label="The LMS">
+          <p className="mb-4 text-sm text-dim">The LMS</p>
           <ul className="space-y-2.5 text-sm">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="text-muted transition-colors hover:text-fg">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Footer">
-          <p className="eyebrow mb-4">Studio</p>
-          <ul className="space-y-2.5 text-sm">
-            {footerNav.map((item) => (
+            {mainNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-muted transition-colors hover:text-fg">
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/#faq" className="text-muted transition-colors hover:text-fg">
+                Questions
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Studio">
+          <p className="mb-4 text-sm text-dim">Studio</p>
+          <ul className="space-y-2.5 text-sm">
+            {footerNav
+              .filter((item) => item.href !== "/work/chembridge-lms")
+              .map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-muted transition-colors hover:text-fg">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </nav>
       </div>
       <div className="container-x flex flex-col gap-2 border-t border-line py-6 text-xs text-dim sm:flex-row sm:justify-between">
-        <p>© 2026 AJ Toolbox. All rights reserved.</p>
+        <p>© 2026 AJ Toolbox</p>
         <p>Founded by {site.author.name}</p>
       </div>
     </footer>

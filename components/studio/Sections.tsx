@@ -73,7 +73,7 @@ export function ServiceList() {
 
 export function ContactCta({
   id = "book",
-  eyebrow = "Next step",
+  eyebrow,
   title = "See the LMS with your academy in mind.",
   intro = "Pick a time for a free 20-minute demo on Zoom. We'll show you the LMS working and talk about what your academy needs. Prefer to write? Message us and you'll hear back within one working day.",
 }: {
@@ -88,8 +88,8 @@ export function ContactCta({
         <div className="relative grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
           <div className="flex flex-col justify-between gap-12 px-5 py-10 sm:px-10 sm:py-14">
             <div>
-              <p className="eyebrow !text-ink/60">{eyebrow}</p>
-              <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.75rem)] leading-[0.95]">{title}</h2>
+              {eyebrow && <p className="eyebrow mb-4 !text-ink/60">{eyebrow}</p>}
+              <h2 className=" text-[clamp(2.6rem,5vw,4.75rem)] leading-[0.95]">{title}</h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed opacity-70">{intro}</p>
             </div>
 
