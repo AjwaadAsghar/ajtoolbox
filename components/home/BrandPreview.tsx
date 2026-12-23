@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useState } from "react";
 import { Scaled } from "@/components/lms/Scaled";
+import { type Curriculum, ParentView, StudentView, TeacherView } from "./BrandDashboards";
 
 const SWATCHES = [
   { name: "Maroon", hex: "#8a1c2b" },
@@ -19,7 +20,6 @@ const CURRICULA = {
   cbse: { label: "CBSE", year: "CBSE, Class 10", courses: ["Class 10 Science", "Class 10 Maths", "Class 10 English"], topics: ["Chemical reactions", "Quadratic equations", "Formal letters"] },
 } as const;
 type CurriculumId = keyof typeof CURRICULA;
-type Curriculum = (typeof CURRICULA)[CurriculumId];
 
 const VIEWS = [
   { id: "student", label: "Student" },
@@ -158,7 +158,7 @@ export function BrandPreview() {
             </span>
             <span className="bp-url">{domain}</span>
           </div>
-          <Scaled width={1040} height={600} label={`Sample ${view} view of the LMS for ${shown} at ${domain}`}>
+          <Scaled width={1120} height={700} label={`Sample ${view} view of the LMS for ${shown} at ${domain}`}>
             <App name={shown} logo={logo} view={view} cur={cur} />
           </Scaled>
         </div>
@@ -167,11 +167,33 @@ export function BrandPreview() {
   );
 }
 
-const NAV: Record<View, string[]> = {
-  student: ["Dashboard", "My courses", "Live classes", "Tests", "Fees"],
-  parent: ["Overview", "Attendance", "Fees", "Results", "Messages"],
-  teacher: ["Today", "My courses", "Live classes", "Marking", "Doubts"],
+/** Sidebar items per role: label, icon and an optional count badge. */
+const NAV: Record<View, [label: string, icon: keyof typeof ICONS, badge?: number][]> = {
+  student: [["Dashboard", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Recordings", "play"], ["Tests", "check", 2], ["Fees", "wallet"]],
+  parent: [["Overview", "grid"], ["Attendance", "calendar"], ["Results", "chart"], ["Fees", "wallet", 1], ["Messages", "chat", 2]],
+  teacher: [["Today", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Marking", "check", 12], ["Doubts", "chat", 5], ["Students", "users"]],
 };
+
+const ICONS = {
+  grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  book: "M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2.5zM20 19v3H6",
+  video: "M15 10l5-3v10l-5-3M3 6h12v12H3z",
+  play: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5 3.5-5 3.5z",
+  check: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",
+  wallet: "M3 7h18v13H3zM3 7l3-4h12l3 4M16 13.5h2",
+  calendar: "M4 5h16v16H4zM4 10h16M9 3v4M15 3v4",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  chat: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z",
+  users: "M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+};
+
+function NavIcon({ d }: { d: string }) {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
 
 function App({ name, logo, view, cur }: { name: string; logo: string | null; view: View; cur: Curriculum }) {
   const user =
@@ -194,9 +216,11 @@ function App({ name, logo, view, cur }: { name: string; logo: string | null; vie
           <span className="bp-name">{name}</span>
         </div>
         <ul key={view} className="bp-swap mt-9 space-y-1">
-          {NAV[view].map((n, i) => (
+          {NAV[view].map(([n, icon, badge], i) => (
             <li key={n} className={i === 0 ? "bp-nav bp-nav--on" : "bp-nav"}>
-              {n}
+              <NavIcon d={ICONS[icon]} />
+              <span className="flex-1">{n}</span>
+              {badge && <span className="bp-nav-badge">{badge}</span>}
             </li>
           ))}
         </ul>
@@ -215,168 +239,5 @@ function App({ name, logo, view, cur }: { name: string; logo: string | null; vie
         {view === "teacher" && <TeacherView cur={cur} />}
       </main>
     </div>
-  );
-}
-
-const muted = "text-[#6b7290]";
-
-function Heading({ date, title }: { date: string; title: string }) {
-  return (
-    <>
-      <p className={`text-[13px] ${muted}`}>{date}</p>
-      <p className="mt-1 text-[28px] font-bold tracking-[-0.02em] text-[#0e1a47]">{title}</p>
-    </>
-  );
-}
-
-function StudentView({ cur }: { cur: Curriculum }) {
-  return (
-    <>
-      <Heading date="Thursday, 12 March" title="Welcome back, Sara." />
-      <div className="bp-live">
-        <span className="bp-pulse" />
-        <span>
-          <span className="block text-[12px] opacity-80">Live now, started 6 minutes ago</span>
-          <span className="block text-[17px] font-semibold">
-            {cur.courses[0]}: {cur.topics[0]}
-          </span>
-        </span>
-        <span className="bp-join">Join class</span>
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-4">
-        {[
-          ["Attendance", "94%", "31 of 33 classes"],
-          ["Tests", "12", "Average score 78%"],
-          ["Fees", "Paid", "Up to March"],
-        ].map(([k, v, s]) => (
-          <div key={k} className="bp-stat">
-            <p className={`text-[13px] ${muted}`}>{k}</p>
-            <p className="bp-stat__v">{v}</p>
-            <p className={`text-[12px] ${muted}`}>{s}</p>
-          </div>
-        ))}
-      </div>
-      <div className="bp-card mt-5">
-        <p className="text-[14px] font-semibold text-[#0e1a47]">Coming up</p>
-        <ul className="mt-3 divide-y divide-[#e3e6ee] text-[14px] text-[#0e1a47]">
-          {[
-            ["Today, 7:00 pm", `${cur.courses[1]}: chapter 4 test`, "Test"],
-            ["Saturday, 4:00 pm", `${cur.courses[2]}: ${cur.topics[2]}`, "Class"],
-            ["Sunday", `New recording: ${cur.topics[0]}, part 2`, "Recording"],
-          ].map(([when, what, tag]) => (
-            <li key={what} className="flex items-center gap-4 py-2.5">
-              <span className={`w-36 shrink-0 ${muted}`}>{when}</span>
-              <span className="flex-1">{what}</span>
-              <span className="bp-tag">{tag}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </>
-  );
-}
-
-function ParentView({ cur }: { cur: Curriculum }) {
-  const attendance = [94, 88, 97];
-  return (
-    <>
-      <Heading date="Sara Khan, this term" title="How Sara is doing." />
-      <div className="mt-5 grid grid-cols-3 gap-4">
-        {cur.courses.map((c, i) => (
-          <div key={c} className="bp-stat">
-            <p className={`text-[13px] ${muted}`}>{c}</p>
-            <p className="bp-stat__v">{attendance[i]}%</p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#e3e6ee]">
-              <div className="bp-bar-fill h-full rounded-full" style={{ width: `${attendance[i]}%` }} />
-            </div>
-            <p className={`mt-2 text-[12px] ${muted}`}>Attendance</p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-5 grid grid-cols-[1.1fr_1fr] gap-4">
-        <div className="bp-card">
-          <p className="text-[14px] font-semibold text-[#0e1a47]">Fees</p>
-          <div className="mt-3 grid grid-cols-6 gap-2 text-center text-[12px]">
-            {["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"].map((m, i) => (
-              <span key={m} className={i < 5 ? "bp-month bp-month--paid" : "bp-month"}>
-                {m}
-                <span className="block text-[10px] opacity-75">{i < 5 ? "Paid" : "Due 10th"}</span>
-              </span>
-            ))}
-          </div>
-          <span className="bp-btn mt-4">Pay April fees</span>
-        </div>
-        <div className="bp-card">
-          <p className="text-[14px] font-semibold text-[#0e1a47]">Latest results</p>
-          <ul className="mt-2 divide-y divide-[#e3e6ee] text-[14px] text-[#0e1a47]">
-            {[
-              [`${cur.courses[0]}: chapter 3`, "17/20"],
-              [`${cur.courses[1]}: quiz 5`, "9/10"],
-              [`${cur.courses[2]}: assignment 2`, "B+"],
-            ].map(([what, score]) => (
-              <li key={what} className="flex items-center justify-between py-2.5">
-                <span>{what}</span>
-                <span className="font-semibold">{score}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </>
-  );
-}
-
-function TeacherView({ cur }: { cur: Curriculum }) {
-  return (
-    <>
-      <Heading date="Thursday, 12 March" title="Good evening, Mr Ahmed." />
-      <div className="mt-5 grid grid-cols-[1.4fr_1fr] gap-4">
-        <div className="bp-card">
-          <p className="text-[14px] font-semibold text-[#0e1a47]">Today&apos;s classes</p>
-          <ul className="mt-2 divide-y divide-[#e3e6ee] text-[14px] text-[#0e1a47]">
-            {[
-              ["4:00 pm", `${cur.courses[0]}: ${cur.topics[0]}`, "Ended"],
-              ["6:00 pm", `${cur.courses[0]}: past paper practice`, "Start"],
-              ["8:00 pm", `${cur.courses[2]}: ${cur.topics[2]}`, "Later"],
-            ].map(([when, what, state]) => (
-              <li key={when} className="flex items-center gap-4 py-3">
-                <span className={`w-16 shrink-0 ${muted}`}>{when}</span>
-                <span className="flex-1">{what}</span>
-                {state === "Start" ? <span className="bp-btn">Start class</span> : <span className={`text-[13px] ${muted}`}>{state}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="bp-card">
-          <p className="text-[14px] font-semibold text-[#0e1a47]">4:00 pm attendance</p>
-          <p className={`text-[12px] ${muted}`}>Taken from Zoom when class ended</p>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            {[
-              ["41", "Present"],
-              ["3", "Late"],
-              ["2", "Absent"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <p className="bp-stat__v">{n}</p>
-                <p className={`text-[12px] ${muted}`}>{l}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-4">
-        {[
-          ["To mark", "12", "Assignments submitted"],
-          ["Doubts", "5", "New questions from students"],
-          ["Test results", "81%", `${cur.courses[0]} average`],
-        ].map(([k, v, s]) => (
-          <div key={k} className="bp-stat">
-            <p className={`text-[13px] ${muted}`}>{k}</p>
-            <p className="bp-stat__v">{v}</p>
-            <p className={`text-[12px] ${muted}`}>{s}</p>
-          </div>
-        ))}
-      </div>
-    </>
   );
 }
