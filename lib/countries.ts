@@ -20,11 +20,11 @@ export const COUNTRY_PAGES: CountryPage[] = [
     cities: ["Dubai", "Abu Dhabi", "Sharjah", "Ajman"],
     currency: "AED",
     curricula: "IGCSE, A Level, IB, CBSE and American curriculum",
-    payments: "Parents pay fees online in dirhams, by card, through a gateway that works in the UAE, such as Stripe or Telr.",
+    payments: "Parents pay fees online in dirhams, through a payment gateway that works in the UAE.",
     faq: [
       {
         question: "Can parents in the UAE pay fees in dirhams?",
-        answer: "Yes. We connect a payment gateway that works in the UAE, such as Stripe or Telr, so parents pay by card in AED and the money goes straight to your academy's account.",
+        answer: "Yes. We connect a payment gateway that works in the UAE, so parents pay online in AED and the money goes straight to your academy's account.",
       },
       {
         question: "We teach IGCSE, A Level and CBSE students. Does that work?",
@@ -39,11 +39,11 @@ export const COUNTRY_PAGES: CountryPage[] = [
     cities: ["Doha", "Al Rayyan", "Al Wakrah", "Lusail"],
     currency: "QAR",
     curricula: "IGCSE, A Level, IB and CBSE",
-    payments: "Parents pay fees online in riyals through a gateway that works in Qatar, such as Tap or SkipCash.",
+    payments: "Parents pay fees online in riyals, through a payment gateway that works in Qatar.",
     faq: [
       {
         question: "Can parents in Qatar pay fees online in riyals?",
-        answer: "Yes. We connect a payment gateway that works in Qatar, such as Tap or SkipCash, so parents pay in QAR and the money goes straight to your academy's account.",
+        answer: "Yes. We connect a payment gateway that works in Qatar, so parents pay in QAR and the money goes straight to your academy's account.",
       },
       {
         question: "We teach several curricula. Does that work?",
@@ -58,11 +58,11 @@ export const COUNTRY_PAGES: CountryPage[] = [
     cities: ["Muscat", "Seeb", "Sohar", "Salalah"],
     currency: "OMR",
     curricula: "IGCSE, A Level, IB and CBSE",
-    payments: "Parents pay fees online in rials through a gateway that works in Oman, such as Thawani or Tap.",
+    payments: "Parents pay fees online in rials, through a payment gateway that works in Oman.",
     faq: [
       {
         question: "Can parents in Oman pay fees online in rials?",
-        answer: "Yes. We connect a payment gateway that works in Oman, such as Thawani or Tap, so parents pay in OMR and the money goes straight to your academy's account.",
+        answer: "Yes. We connect a payment gateway that works in Oman, so parents pay in OMR and the money goes straight to your academy's account.",
       },
       {
         question: "We teach several curricula. Does that work?",
@@ -77,11 +77,11 @@ export const COUNTRY_PAGES: CountryPage[] = [
     cities: ["Kuwait City", "Hawalli", "Salmiya", "Farwaniya"],
     currency: "KWD",
     curricula: "IGCSE, A Level, IB, CBSE and American curriculum",
-    payments: "Parents pay fees online in dinars, including by KNET, through a gateway that works in Kuwait, such as MyFatoorah or Tap.",
+    payments: "Parents pay fees online in dinars, through a payment gateway that works in Kuwait.",
     faq: [
       {
-        question: "Can parents in Kuwait pay fees with KNET?",
-        answer: "Yes. We connect a payment gateway that works in Kuwait, such as MyFatoorah or Tap, so parents can pay in KWD by KNET or card and the money goes straight to your academy's account.",
+        question: "Can parents in Kuwait pay fees online in dinars?",
+        answer: "Yes. We connect a payment gateway that works in Kuwait, so parents pay online in KWD and the money goes straight to your academy's account.",
       },
       {
         question: "We teach several curricula. Does that work?",

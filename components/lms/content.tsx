@@ -165,7 +165,7 @@ export const LMS_FAQ: { question: string; answer: string }[] = [
   {
     question: "Can students pay fees online in the UAE, Qatar, Oman or Kuwait?",
     answer:
-      "Yes. We connect a payment gateway that works in your country, such as Stripe, Tap or Telr, and you can keep bank transfers with receipt upload alongside it.",
+      "Yes. We connect a payment gateway that works in your country, and you can keep bank transfers with receipt upload alongside it.",
   },
   {
     question: "Do we have to use Zoom?",

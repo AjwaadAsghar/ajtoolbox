@@ -68,7 +68,7 @@ const FAQ = [
   {
     question: "Can students pay online?",
     answer:
-      "If you want them to. Chembridge uses PayFast for card and bank payments plus bank transfers with receipt upload. For academies in the Gulf we connect a gateway that works in your country, such as Stripe, Tap or Telr, or keep bank transfers with receipt upload.",
+      "If you want them to. Chembridge uses PayFast for card and bank payments plus bank transfers with receipt upload. For academies in the Gulf we connect a payment gateway that works in your country, or keep bank transfers with receipt upload.",
   },
   {
     question: "Do we have to use Zoom?",
