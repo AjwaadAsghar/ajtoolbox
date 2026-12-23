@@ -1,78 +1,41 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects, type Project } from "@/data/work";
+import Link from "next/link";
+import { process, projectPage, projects, type Project } from "@/data/work";
 
-/** Large, alternating case-study rows: the main portfolio presentation. */
-export function FeaturedWork({ items = projects }: { items?: Project[] }) {
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
+
+/** Bento grid of project tiles. Each tile opens the project's own page. */
+export function WorkGrid({ items = projects }: { items?: Project[] }) {
   return (
-    <ol className="space-y-24 sm:space-y-32">
+    <ul className="grid gap-4 sm:gap-5 lg:grid-cols-12">
       {items.map((p, i) => {
-        const external = p.href?.startsWith("http");
-        const flip = i % 2 === 1;
+        const light = p.tone === "light";
         return (
-          <li key={p.slug}>
-            <Reveal className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-              <a
-                href={p.href ?? "/contact"}
-                {...(external && { target: "_blank", rel: "noopener" })}
-                className={`work-card group block lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
-                aria-label={`${p.client}: ${p.title}`}
+          <li key={p.slug} className={SPANS[i % SPANS.length]}>
+            <Reveal delay={(i % 2) * 0.08} className="h-full">
+              <Link
+                href={projectPage(p)}
+                className={`tile group relative flex h-full min-h-[31rem] flex-col overflow-hidden rounded-[1.75rem] sm:min-h-[37rem] ${light ? "text-[#f3f1ea]" : "text-[#141412]"}`}
+                style={{ backgroundColor: p.tint }}
               >
-                <div className="work-cover relative aspect-[16/11] overflow-hidden rounded-3xl border border-line p-3 sm:p-5" style={{ backgroundColor: p.tint }}>
-                  <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-2xl shadow-black/30">
-                    <Image
-                      src={p.image.src}
-                      alt={p.image.alt}
-                      fill
-                      priority={i === 0}
-                      sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <span className="work-card__cta absolute bottom-6 right-6 grid size-12 place-items-center rounded-full bg-fg text-lg text-ink sm:bottom-8 sm:right-8" aria-hidden="true">
-                    ↗
-                  </span>
+                <div className="relative z-10 p-7 sm:p-9">
+                  <p className="text-sm opacity-70">
+                    {p.category === "Product" ? "Our own product" : p.client === p.name ? p.category : `${p.category} for ${p.client}`}, {p.year}
+                    {p.status === "In progress" && <span className="opacity-80">, in progress</span>}
+                  </p>
+                  <h3 className="mt-3 font-display text-[clamp(2.1rem,3.6vw,3.2rem)] font-normal leading-[0.95] tracking-[-0.02em]">{p.name}</h3>
+                  <p className="mt-4 max-w-md text-[15px] leading-relaxed opacity-75">{p.summary}</p>
                 </div>
-              </a>
-
-              <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
-                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
-                  <span className="text-accent-deep">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="h-px w-8 bg-line" />
-                  {p.category} · {p.year}
-                  {p.status && (
-                    <span className="ml-auto inline-flex items-center gap-1.5 normal-case tracking-normal">
-                      <span className={`size-1.5 rounded-full ${p.status === "Live" ? "bg-accent" : "bg-amber-400"}`} />
-                      {p.status}
-                    </span>
-                  )}
+                <div className="tile__shot relative mx-7 mt-auto aspect-[16/10] overflow-hidden rounded-t-xl shadow-[0_-10px_60px_-20px_rgb(0_0_0/0.5)] sm:mx-9">
+                  <Image src={p.image.src} alt={p.image.alt} fill priority={i < 2} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
                 </div>
-                <p className="mt-6 text-sm text-muted">{p.client}</p>
-                <h3 className="mt-2 text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.05] tracking-[-0.02em]">{p.title}</h3>
-                <p className="mt-5 leading-relaxed text-muted">{p.summary}</p>
-                <ul className="mt-7 grid grid-cols-2 gap-x-6 border-t border-line text-sm">
-                  {p.scope.map((s) => (
-                    <li key={s} className="flex items-center gap-2.5 border-b border-line py-3">
-                      <span className="size-1 shrink-0 rounded-full bg-accent" />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-                {p.href && (
-                  <a
-                    href={p.href}
-                    {...(external && { target: "_blank", rel: "noopener" })}
-                    className="link-arrow mt-7 text-sm font-medium hover:text-accent-deep"
-                  >
-                    {external ? "Visit live site" : "Try it"} <span className="arrow" aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
+              </Link>
             </Reveal>
           </li>
         );
       })}
-    </ol>
+    </ul>
   );
 }
 
@@ -83,18 +46,32 @@ const PROMISES = [
   { big: "End-to-end", text: "Design, engineering and automation under one roof." },
 ];
 
-export function Promises() {
+/** Horizontal process steps with the studio's promises underneath. */
+export function HowWeWork() {
   return (
-    <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-      {PROMISES.map((p, i) => (
-        <li key={p.big} className="bg-ink">
-          <Reveal delay={i * 0.08} className="flex h-full flex-col justify-between gap-10 p-7 sm:p-9">
-            <span className="font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-none tracking-[-0.03em]">{p.big}</span>
-            <p className="max-w-[16rem] text-sm leading-relaxed text-muted">{p.text}</p>
-          </Reveal>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {process.map((p, i) => (
+          <li key={p.title}>
+            <Reveal className="border-t border-fg pt-6">
+              <span className="text-sm tabular-nums text-dim">Step {i + 1}</span>
+              <h3 className="mt-2 text-2xl font-medium">{p.title}</h3>
+              <p className="mt-3 max-w-xs leading-relaxed text-muted">{p.text}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+      <ul className="mt-20 grid grid-cols-2 gap-y-10 border-y border-line py-10 lg:grid-cols-4 lg:divide-x lg:divide-line">
+        {PROMISES.map((p, i) => (
+          <li key={p.big} className="px-0 lg:px-8 lg:first:pl-0">
+            <Reveal delay={i * 0.08}>
+              <span className="font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-none tracking-[-0.03em]">{p.big}</span>
+              <p className="mt-3 max-w-[15rem] pr-4 text-sm leading-relaxed text-muted">{p.text}</p>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -117,7 +94,7 @@ const FAQ = [
   },
   {
     q: "Do you work with international clients?",
-    a: "Yes. Our clients include businesses in the US, and we work remotely across time zones and time zones, with a weekly check-in that suits both sides.",
+    a: "Yes. Our clients include businesses in the US, and we work remotely across time zones, with a weekly check-in that suits both sides.",
   },
 ];
 

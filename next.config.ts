@@ -31,8 +31,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    // The old placeholder page.
-    return [{ source: "/hamster", destination: "/cursed-hamster", permanent: true }];
+    return [
+      { source: "/hamster", destination: "/cursed-hamster", permanent: true },
+      // The LMS page became a case study under /work.
+      { source: "/lms", destination: "/work/chembridge-lms", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

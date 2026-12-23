@@ -32,7 +32,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Services"
         title="What we do."
         intro="We take on a small number of projects at a time and see each one through from scope to launch."
       />
@@ -40,11 +39,11 @@ export default function ServicesPage() {
         <ServiceList />
       </section>
       <section className="container-x mt-32">
-        <SectionHead index="01" eyebrow="Process" title="How a project runs." />
+        <SectionHead title="How a project runs." />
         <ProcessTimeline />
       </section>
       <section className="container-x mt-32">
-        <SectionHead index="02" eyebrow="Questions" title="Common questions." />
+        <SectionHead title="Common questions." />
         <div className="faq divide-y divide-line border-y border-line">
           {FAQ.map((f) => (
             <details key={f.q}>

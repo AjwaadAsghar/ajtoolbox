@@ -20,7 +20,6 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Legal, but readable"
         title="Privacy Policy"
         intro="The short version: your stuff stays on your device, there are no accounts, and ads use cookies. Here's the longer version."
       />

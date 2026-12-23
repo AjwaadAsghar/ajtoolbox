@@ -20,7 +20,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="About"
         title="A small studio that ships."
         intro={`AJ Toolbox started as a place for ${site.author.name} to publish small web tools. It's now a studio building websites, software and automation for other businesses.`}
       />

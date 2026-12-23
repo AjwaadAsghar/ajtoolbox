@@ -109,11 +109,11 @@ html.lenis, html.lenis body { height: auto; }
   color: transparent;
 }
 
+/* Small label: body face, a step smaller, sentence case, untracked */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0;
   color: var(--color-muted);
 }
 
@@ -387,18 +387,73 @@ html.theme-anim, html.theme-anim * { transition: background-color 0.4s, color 0.
 html[data-theme="dark"] .logo-light { display: none; }
 html[data-theme="dark"] .logo-dark { display: block; }
 
-/* Hero live-build panel */
-.hero-build .hb-glow { position: absolute; inset: -12% -8%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent); filter: blur(30px); animation: hb-pulse 6s ease-in-out infinite; }
-.hero-build .hb-piece { opacity: 0; transform: translateY(10px) scale(0.98); filter: blur(4px); transition: opacity .6s var(--ease-out-expo), transform .8s var(--ease-out-expo), filter .6s; }
-.hero-build .hb-piece.hb-on { opacity: 1; transform: none; filter: none; }
-.hero-build .hb-swatch { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-fg) 8%, transparent) 0 6px, transparent 6px 12px); transition: background .8s; }
-.hero-build .hb-swatch.hb-on { background: linear-gradient(135deg, var(--color-accent), color-mix(in srgb, var(--color-accent) 25%, #1f8a4c)); }
-.hero-build .hb-bar { transform-origin: bottom; transform: scaleY(0.1); transition: transform .7s var(--ease-out-expo); }
-.hero-build .hb-on .hb-bar { transform: none; }
-.hero-build .hb-chat { opacity: 0; transform: translateY(12px) scale(.9); transform-origin: bottom right; transition: opacity .5s, transform .6s var(--ease-out-expo); }
-.hero-build .hb-chat.hb-on { opacity: 1; transform: none; }
-.hero-build .hb-badge { border-radius: 999px; padding: 2px 8px; letter-spacing: .08em; transition: background .4s, color .4s; }
-.hero-build .hb-spin { display: block; animation: spin .8s linear infinite; }
-@keyframes hb-pulse { 50% { opacity: .55; transform: scale(.95); } }
+/* Hero animation */
+.hero-mix .hm-caret { display: inline-block; width: 6px; height: 13px; margin-left: 1px; vertical-align: -2px; background: #d4ff3a; animation: hm-blink 1s steps(1) infinite; }
+.hero-mix .hm-ripple { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 var(--color-fg); animation: hm-ripple .7s ease-out forwards; }
+@keyframes hm-blink { 50% { opacity: 0; } }
+@keyframes hm-ripple { to { box-shadow: 0 0 0 10px transparent; } }
 @keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .hero-build * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero-mix * { animation: none !important; transition: none !important; } }
+
+/* ---------- Chembridge LMS mocks: the product's own palette, fixed in both themes ---------- */
+.cb {
+  --cb-bg: #e9e3d4;
+  --cb-card: #f4f0e6;
+  --cb-line: rgb(11 93 59 / 0.16);
+  --cb-ink: #122820;
+  --cb-head: #084c32;
+  --cb-muted: #4f5a52;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.cb-side { background: linear-gradient(180deg, #071c14, #0b241a); }
+.cb-card { background: var(--cb-card); border: 1px solid var(--cb-line); border-radius: 0.6rem; }
+
+/* Forest surfaces used by the LMS band and the /lms page */
+.forest {
+  --color-fg: #f1efe6;
+  --color-muted: #a9bdb1;
+  --color-dim: #6f8a7c;
+  --color-line: rgb(214 236 222 / 0.12);
+  --color-accent-deep: #e4b83a;
+  color: var(--color-fg);
+  background:
+    radial-gradient(60rem 40rem at 85% 0%, rgb(26 154 98 / 0.22), transparent 60%),
+    radial-gradient(40rem 30rem at 0% 100%, rgb(228 184 58 / 0.08), transparent 60%),
+    #06170f;
+}
+.forest .eyebrow { color: #8fb3a0; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  height: 3rem; padding-inline: 1.5rem; border-radius: 999px;
+  font-weight: 500; font-size: 0.95rem;
+  background: #e4b83a; color: #06170f;
+  transition: background-color 0.3s, transform 0.5s var(--ease-out-expo);
+}
+.btn-gold:hover { background: #f0c84a; }
+.btn-gold > span { transition: transform 0.5s var(--ease-out-expo); }
+.btn-gold:hover > span { transform: translateX(3px); }
+.btn-gold:active { transform: scale(0.97); }
+.btn-line {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  height: 3rem; padding-inline: 1.5rem; border-radius: 999px;
+  font-weight: 500; font-size: 0.95rem;
+  border: 1px solid rgb(241 239 230 / 0.2);
+  transition: background-color 0.3s;
+}
+.btn-line:hover { background: rgb(241 239 230 / 0.08); }
+
+/* ---------- Project tiles (bento) ---------- */
+.tile { transition: transform 0.7s var(--ease-out-expo); }
+.tile__shot { transition: transform 1s var(--ease-out-expo); }
+.tile:hover .tile__shot { transform: translateY(-10px) scale(1.015); }
+.tile__go { transition: transform 0.6s var(--ease-out-expo), background-color 0.3s, color 0.3s; }
+.tile:hover .tile__go { transform: rotate(-45deg); }
+
+/* ---------- Service rows ---------- */
+.svc-row { transition: background-color 0.4s; }
+.svc-row__title { transition: transform 0.6s var(--ease-out-expo); }
+.svc-row:hover .svc-row__title { transform: translateX(0.6rem); }
+
+/* LMS feature tabs */
+.lms-tab[aria-selected="true"] { background: #e4b83a; color: #06170f; border-color: #e4b83a; }

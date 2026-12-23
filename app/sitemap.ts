@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getLiveTools } from "@/data/tools";
+import { projectPage, projects } from "@/data/work";
 import { absoluteUrl, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,6 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/work"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: absoluteUrl("/work/chembridge-lms"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    ...projects
+      .filter((p) => !p.page)
+      .map((p) => ({ url: absoluteUrl(projectPage(p)), lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/privacy"), lastModified: new Date(site.privacyLastUpdated), changeFrequency: "yearly", priority: 0.3 },

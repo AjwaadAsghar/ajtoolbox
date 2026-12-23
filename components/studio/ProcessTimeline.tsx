@@ -31,7 +31,7 @@ export function ProcessTimeline() {
             <span className="size-[7px] rounded-full bg-accent" />
           </span>
           <div>
-            <span className="font-mono text-xs text-dim">Step {String(i + 1).padStart(2, "0")}</span>
+            <span className="text-sm tabular-nums text-dim">Step {i + 1}</span>
             <h3 className="mt-1 text-2xl font-medium">{p.title}</h3>
           </div>
           <p className="max-w-lg leading-relaxed text-muted sm:pt-5">{p.text}</p>

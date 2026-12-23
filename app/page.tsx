@@ -2,10 +2,9 @@ import Link from "next/link";
 import { JsonLd, websiteJsonLd } from "@/components/seo/JsonLd";
 import { HeroBuild } from "@/components/studio/HeroBuild";
 import { ScrollStatement } from "@/components/studio/Motion";
-import { Faq, FeaturedWork, Promises } from "@/components/studio/Showcase";
-import { ProcessTimeline } from "@/components/studio/ProcessTimeline";
-import { ContactCta, SectionHead, TechMarquee } from "@/components/studio/Sections";
-import { ServiceGrid } from "@/components/studio/ServiceGrid";
+import { LmsBand } from "@/components/lms/LmsBand";
+import { Faq, HowWeWork, WorkGrid } from "@/components/studio/Showcase";
+import { ContactCta, SectionHead, ServiceRows } from "@/components/studio/Sections";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -35,19 +34,19 @@ export default function HomePage() {
             </span>
             <span className="reveal-line" style={line(2)}>
               <span className="whitespace-nowrap">
-                <em className="text-muted">built properly.</em>
+                built properly.
               </span>
             </span>
           </h1>
 
           <div className="mt-10 max-w-[30rem] animate-fade [animation-delay:0.6s]">
-            <p className="text-lg leading-relaxed text-muted">
+            <p className="text-lg leading-relaxed text-pretty text-muted">
               We design and build the digital side of a business, from the website customers see to the systems your team
               runs on.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary">
-                Start a project <span aria-hidden="true">→</span>
+                Start a project
               </Link>
               <Link href="/work" className="btn-ghost">
                 See our work
@@ -63,57 +62,42 @@ export default function HomePage() {
 
       {/* Statement */}
       <section className="container-x mt-16">
-        <p className="eyebrow mb-8">The studio</p>
         <ScrollStatement text="We're a small, hands-on studio. We take a few projects at a time and handle all of it: the design, the engineering, and the automation that keeps a business running after launch." />
       </section>
 
       {/* Selected work */}
-      <section id="work" className="container-x mt-32 scroll-mt-24">
+      <section id="work" className="container-x mt-32 scroll-mt-24 sm:mt-40">
         <SectionHead
-          index="01"
-          eyebrow="Selected work"
           title="Recent projects."
           aside={
             <Link href="/work" className="link-arrow text-sm text-muted hover:text-fg">
-              All work <span className="arrow" aria-hidden="true">→</span>
+              See all work
             </Link>
           }
         />
-        <FeaturedWork />
+        <WorkGrid />
       </section>
+
+      {/* Product: the LMS */}
+      <LmsBand />
 
       {/* Services */}
-      <section id="services" className="container-x mt-32">
-        <SectionHead index="02" eyebrow="Services" title="The website, the software behind it, and the automation around it." />
-        <ServiceGrid />
+      <section id="services" className="container-x mt-32 sm:mt-40">
+        <SectionHead title="The website, the software behind it, and the automation around it." />
+        <ServiceRows />
       </section>
-
-      <div className="mt-24">
-        <TechMarquee />
-      </div>
 
       {/* Process */}
-      <section className="container-x mt-28">
-        <SectionHead index="03" eyebrow="Process" title="Clear scope, fixed quotes, weekly progress." />
-        <ProcessTimeline />
-      </section>
-
-      {/* Promises */}
-      <section className="container-x mt-32">
-        <SectionHead index="04" eyebrow="Working with us" title="What you can count on." />
-        <Promises />
+      <section className="container-x mt-28 sm:mt-36">
+        <SectionHead title="Clear scope, fixed quotes, weekly progress." />
+        <HowWeWork />
       </section>
 
       {/* FAQ */}
-      <section className="container-x mt-32">
+      <section className="container-x mt-32 sm:mt-40">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr]">
           <div>
-            <p className="eyebrow flex items-center gap-3">
-              <span className="text-accent-deep">05</span>
-              <span className="h-px w-6 bg-line" />
-              FAQ
-            </p>
-            <h2 className="mt-5 text-[clamp(2.2rem,4vw,3.4rem)]">Questions, answered.</h2>
+            <h2 className="text-[clamp(2.2rem,4vw,3.4rem)]">Questions, answered.</h2>
           </div>
           <Faq />
         </div>

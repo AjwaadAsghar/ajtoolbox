@@ -13,7 +13,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
         title="Book a call."
         intro="Pick a time for a free consultation. It goes straight into our calendar, no forms and no back-and-forth."
       />
