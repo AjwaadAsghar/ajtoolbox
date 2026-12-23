@@ -53,7 +53,7 @@ const FAQ = [
   {
     question: "Can we get this LMS for our academy?",
     answer:
-      "Yes. We set up the same platform for your academy, with your name, logo, colours and your own domain (for example lms.youracademy.com). Then we adjust it to how you teach: your courses, batches, fee rules and payment methods. Setup is $1,000 one time, and hosting, updates and support are from $99 a month.",
+      "Yes. We set up the same platform for your academy, with your name, logo, colours and your own domain (for example lms.youracademy.com). Then we adjust it to how you teach: your courses, batches, fee rules and payment methods. It costs $1,000, paid once, and runs on your own hosting and domain.",
   },
   {
     question: "Can you build one for any kind of academy or school?",
@@ -77,12 +77,12 @@ const FAQ = [
   },
   {
     question: "Who owns the platform and the data?",
-    answer: "You do. Your LMS runs on its own hosting and database, and your students' information is never shared with anyone else.",
+    answer: "You do. Your LMS runs on your own hosting and database, in your academy's name, and your students' information is never shared with anyone else.",
   },
   {
     question: "How much does it cost?",
     answer:
-      "Setup is $1,000 one time: your branding, your domain, payments, your courses and students moved in, and staff training. After that, hosting, backups, updates and support are from $99 a month. Big new features are quoted separately before any work starts.",
+      "$1,000, paid once: your branding, set up on your hosting and domain, payments, your courses and students moved in, and staff training. No monthly fee and no per-student fees. Big new features are quoted separately before any work starts.",
   },
 ];
 
@@ -352,7 +352,7 @@ export default function LmsPage() {
             <p className="mt-5 text-lg leading-relaxed text-muted">
               You get the same platform, under your own name and on your own domain, adjusted to how your academy works: your
               subjects, batches, fees, staff and students. It isn&apos;t a shared website with every academy on it. Yours runs on its own
-              hosting and its own database.
+              hosting and its own database, in your name.
             </p>
             <Link href="#talk" className="btn-primary mt-8">
               Talk about your academy

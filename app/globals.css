@@ -705,3 +705,24 @@ html[data-theme="dark"] .logo-dark { display: block; }
 .price-amount { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
 .price-tick { width: 1rem; height: 0.8rem; flex: none; margin-top: 0.35rem; }
 .price-tick path { fill: none; stroke: var(--color-pen); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Price per student calculator ---------- */
+.calc-students { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.calc-per { font-size: clamp(3.4rem, 6vw, 5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; }
+.calc-note { font-family: var(--font-hand); font-size: 2rem; line-height: 1; color: var(--color-pen); transform: rotate(-2deg); display: inline-block; }
+.calc-range { width: 100%; height: 2rem; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.calc-range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--color-fg) var(--p), rgb(14 26 71 / 0.14) var(--p));
+}
+.calc-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgb(14 26 71 / 0.14); }
+.calc-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--color-fg); }
+.calc-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 999px;
+  background: #fff; border: 7px solid var(--color-pen); box-shadow: 0 4px 12px -2px rgb(226 59 33 / 0.45);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.calc-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 999px; background: #fff; border: 7px solid var(--color-pen); }
+.calc-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.calc-range:focus-visible { outline: none; }
+.calc-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-fg); outline-offset: 3px; }

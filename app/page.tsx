@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandPreview } from "@/components/home/BrandPreview";
 import { FeatureExplorer } from "@/components/home/FeatureExplorer";
+import { PriceCalculator } from "@/components/home/PriceCalculator";
 import { HeroMark } from "@/components/home/HeroMark";
 import { Messages } from "@/components/home/Messages";
 import { LMS_FAQ, PRICING } from "@/components/lms/content";
@@ -19,9 +20,9 @@ export const metadata = buildMetadata({
 
 const STEPS: [when: string, title: string, text: string][] = [
   ["Day 1", "Demo call", "Twenty minutes on Zoom. You see the LMS working and tell us how your academy runs."],
-  ["Week 1", "Your setup", "Your name, logo, colours and domain. We connect Zoom and a way to take fees that works in your country."],
+  ["Week 1", "Your setup", "We set it up on your hosting and domain with your name, logo and colours, and connect Zoom and a way to take fees that works in your country."],
   ["Week 2", "Moving in", "We add your courses, teachers and students, and set up your fee rules."],
-  ["Weeks 2 to 4", "Go live", "A short training for your staff, then your students log in. We stay on WhatsApp for anything you need."],
+  ["Weeks 2 to 4", "Go live", "A short training for your staff, then your students log in. The LMS is yours from day one."],
 ];
 
 export default function HomePage() {
@@ -55,7 +56,7 @@ export default function HomePage() {
                 </Link>
               )}
             </div>
-            <p className="mt-4 text-sm text-dim">$1,000 to set up, then from $99 a month. No per-student fees.</p>
+            <p className="mt-4 text-sm text-dim">$1,000, paid once. No monthly fee, no per-student fees.</p>
           </div>
         </div>
       </section>
@@ -138,40 +139,37 @@ export default function HomePage() {
       {/* Pricing */}
       <section id="pricing" className="container-x mt-32 scroll-mt-20 sm:mt-40">
         <div className="mb-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <h2 className="h-section">Simple pricing.</h2>
-          <p className="max-w-md text-lg leading-relaxed text-muted">One setup fee, then a small monthly fee. No per-student fees, so the price stays the same as you grow.</p>
+          <h2 className="h-section">Pay once. It&apos;s yours.</h2>
+          <p className="max-w-md text-lg leading-relaxed text-muted">
+            One setup fee. No monthly fee to us and no per-student fees. It runs on your own hosting and domain, so you own all of it.
+          </p>
         </div>
-        <div className="price-card">
-          <div className="grid md:grid-cols-2">
-            {[
-              { name: "Setup", amount: "$1,000", unit: "one time", text: "Everything it takes to get your academy live.", plan: PRICING.setup },
-              { name: "Hosting and support", amount: "$99", unit: "a month, from", text: "Keeping it running, safe and improving.", plan: PRICING.monthly },
-            ].map(({ name, amount, unit, text, plan }, i) => (
-              <div key={name} className={`p-8 sm:p-11 ${i ? "border-t border-line md:border-l md:border-t-0" : ""}`}>
-                <p className="font-medium">{name}</p>
-                <p className="mt-5 flex items-baseline gap-2.5">
-                  <span className="price-amount">{amount}</span>
-                  <span className="text-muted">{unit}</span>
-                </p>
-                <p className="mt-3 text-muted">{text}</p>
-                <ul className="mt-8 space-y-3">
-                  {plan.includes.map((item) => (
-                    <li key={item} className="flex gap-3 leading-snug">
-                      <svg className="price-tick" viewBox="0 0 40 32" aria-hidden="true">
-                        <path d="M3 17 C 8 21, 11 25, 14 29 C 20 18, 28 9, 37 3" />
-                      </svg>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <div className="price-card grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="p-8 sm:p-11">
+            <p className="font-medium">One-time setup</p>
+            <p className="mt-5 flex items-baseline gap-3">
+              <span className="price-amount">{PRICING.price}</span>
+              <span className="text-muted">paid once</span>
+            </p>
+            <ul className="mt-9 space-y-3.5">
+              {PRICING.includes.map((item) => (
+                <li key={item} className="flex gap-3 leading-snug">
+                  <svg className="price-tick" viewBox="0 0 40 32" aria-hidden="true">
+                    <path d="M3 17 C 8 21, 11 25, 14 29 C 20 18, 28 9, 37 3" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="#book" className="btn-primary">
+                Book a 20-minute demo
+              </Link>
+              <p className="text-sm text-dim">Large new features are quoted before any work starts.</p>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-5 border-t border-line bg-ink/60 px-8 py-6 sm:px-11">
-            <p className="text-muted">Large new features are quoted before any work starts.</p>
-            <Link href="#book" className="btn-primary">
-              Book a 20-minute demo
-            </Link>
+          <div className="border-t border-line bg-ink/70 p-8 sm:p-11 lg:border-l lg:border-t-0">
+            <PriceCalculator />
           </div>
         </div>
       </section>

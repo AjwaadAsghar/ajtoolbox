@@ -122,40 +122,25 @@ export const SETUP_STEPS: [title: string, text: string][] = [
   ["Demo call", "20 minutes on Zoom. We show you the LMS working and learn how your academy runs: subjects, batches, fees and staff."],
   ["Your setup", "Your name, logo and colours on your own domain. We connect your payment method and Zoom, and adjust it to your fee rules."],
   ["Move in", "We add your courses, teachers and students, and train your staff in a short session."],
-  ["Launch and support", "Your students log in. We host it, back it up, keep it updated and help on WhatsApp whenever you need us."],
+  ["Go live", "Your students log in, on your own hosting and domain. It's yours from day one."],
 ];
 
 export const PRICING = {
-  setup: {
-    price: "$1,000",
-    label: "One-time setup",
-    includes: [
-      "The full LMS, branded as your academy",
-      "Your own domain, for example lms.youracademy.com",
-      "Zoom classes and automatic attendance connected",
-      "Online fee payments through a gateway that works in your country",
-      "Your courses, teachers and students moved in",
-      "Staff training session",
-    ],
-  },
-  monthly: {
-    price: "from $99",
-    label: "Per month, hosting and support",
-    includes: [
-      "Hosting on its own server and database",
-      "Daily backups and security updates",
-      "New features as the platform improves",
-      "Support on WhatsApp and email",
-      "Small changes and fixes included",
-    ],
-  },
-  note: "No per-student fees, however many students you have. Large new features are quoted before any work starts.",
+  price: "$1,000",
+  includes: [
+    "The full LMS, branded as your academy",
+    "Set up on your own hosting and domain",
+    "Zoom classes and automatic attendance connected",
+    "Online fee payments through a gateway that works in your country",
+    "Your courses, teachers and students moved in",
+    "A training session for your staff",
+  ],
 };
 
 /** Why an academy's own LMS beats a shared course platform. */
 export const YOURS: [title: string, text: string][] = [
   ["Your name on it", "Students and parents see your academy's brand on your own domain, not ours and not a marketplace."],
-  ["No per-student fees", "One flat monthly price. Grow from 50 students to 2,000 and the price stays the same."],
+  ["Pay once", "One setup fee. No monthly fee and no per-student fees, whether you have 50 students or 2,000."],
   ["Your data, kept separate", "Your LMS has its own database. Your students' details are never shared with anyone."],
   ["Changed for you", "Need a new fee rule or report? Tell us on WhatsApp. You aren't stuck waiting on a big platform's roadmap."],
 ];
@@ -189,15 +174,20 @@ export const LMS_FAQ: { question: string; answer: string }[] = [
   {
     question: "What if we need something it doesn't do yet?",
     answer:
-      "Tell us on the demo. Small changes are part of setup and the monthly plan. Larger new features get a fixed quote before any work starts.",
+      "Tell us on the demo. Small changes are part of setup. Larger new features get a fixed quote before any work starts.",
   },
   {
     question: "What does it cost?",
     answer:
-      "$1,000 one time for setup, then from $99 a month for hosting, backups, updates and support. There are no per-student fees.",
+      "$1,000, paid once. There is no monthly fee to us and no per-student fee. The LMS runs on your own hosting and domain, which you pay your provider for directly.",
+  },
+  {
+    question: "Do we need our own hosting and domain?",
+    answer:
+      "Yes. The LMS goes on hosting and a domain in your academy's name, so you own all of it. If you don't have hosting yet, we'll tell you what to sign up for on the demo call.",
   },
   {
     question: "Who owns our data?",
-    answer: "You do. Your LMS runs on its own hosting and database, and your students' information is never shared with anyone.",
+    answer: "You do. Your LMS runs on your own hosting and database, in your academy's name, and your students' information is never shared with anyone.",
   },
 ];
