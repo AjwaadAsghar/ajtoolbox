@@ -56,7 +56,6 @@ export default function HomePage() {
                 </Link>
               )}
             </div>
-            <p className="mt-4 text-sm text-dim">$1,000, paid once. No monthly fee, no per-student fees.</p>
           </div>
         </div>
       </section>
