@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { formatIn, useCurrency } from "./Currency";
 
 const PRICE = 1000;
 const MIN = 20;
@@ -13,10 +14,6 @@ function studentsAt(pos: number) {
   return Math.round(raw / step) * step;
 }
 const posFor = (n: number) => (100 * Math.log(n / MIN)) / Math.log(MAX / MIN);
-
-function money(v: number) {
-  return v < 10 ? `$${v.toFixed(2)}` : `$${Math.round(v)}`;
-}
 
 /** Eases a number towards its target, so the price per student glides instead of jumping. */
 function useTween(target: number, ms = 450) {
@@ -46,6 +43,7 @@ export function PriceCalculator() {
   const students = studentsAt(pos);
   const perStudent = useTween(PRICE / students);
   const id = useId();
+  const { code } = useCurrency();
 
   return (
     <div className="calc">
@@ -75,7 +73,7 @@ export function PriceCalculator() {
 
       <div className="mt-10 border-t border-line pt-8" aria-live="polite">
         <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="calc-per tabular-nums">{money(perStudent)}</span>
+          <span className="calc-per tabular-nums">{formatIn(code, perStudent)}</span>
           <span className="calc-note">per student, once</span>
         </p>
         <p className="mt-5 max-w-sm leading-relaxed text-muted">

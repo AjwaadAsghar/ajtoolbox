@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { getLiveTools } from "@/data/tools";
 import { projectPage, projects } from "@/data/work";
+import { COUNTRY_PAGES } from "@/lib/countries";
 import { absoluteUrl, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const pages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
+    ...COUNTRY_PAGES.map((c) => ({ url: absoluteUrl(`/lms/${c.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/work"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/work/chembridge-lms"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BrandPreview } from "@/components/home/BrandPreview";
+import { FaqList } from "@/components/home/FaqList";
 import { FeatureExplorer } from "@/components/home/FeatureExplorer";
-import { PriceCalculator } from "@/components/home/PriceCalculator";
+import { PricingSection } from "@/components/home/PricingSection";
 import { HeroMark } from "@/components/home/HeroMark";
 import { Messages } from "@/components/home/Messages";
-import { LMS_FAQ, PRICING } from "@/components/lms/content";
+import { LMS_FAQ } from "@/components/lms/content";
 import { faqJsonLd, JsonLd, websiteJsonLd } from "@/components/seo/JsonLd";
 import { ContactCta } from "@/components/studio/Sections";
 import { buildMetadata } from "@/lib/seo";
@@ -135,63 +136,9 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="container-x mt-32 scroll-mt-20 sm:mt-40">
-        <div className="mb-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <h2 className="h-section">Pay once. It&apos;s yours.</h2>
-          <p className="max-w-md text-lg leading-relaxed text-muted">
-            One setup fee. No monthly fee to us and no per-student fees. It runs on your own hosting and domain, so you own all of it.
-          </p>
-        </div>
-        <div className="price-card grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-          <div className="p-8 sm:p-11">
-            <p className="font-medium">One-time setup</p>
-            <p className="mt-5 flex items-baseline gap-3">
-              <span className="price-amount">{PRICING.price}</span>
-              <span className="text-muted">paid once</span>
-            </p>
-            <ul className="mt-9 space-y-3.5">
-              {PRICING.includes.map((item) => (
-                <li key={item} className="flex gap-3 leading-snug">
-                  <svg className="price-tick" viewBox="0 0 40 32" aria-hidden="true">
-                    <path d="M3 17 C 8 21, 11 25, 14 29 C 20 18, 28 9, 37 3" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Link href="#book" className="btn-primary">
-                Book a 20-minute demo
-              </Link>
-              <p className="text-sm text-dim">Large new features are quoted before any work starts.</p>
-            </div>
-          </div>
-          <div className="border-t border-line bg-ink/70 p-8 sm:p-11 lg:border-l lg:border-t-0">
-            <PriceCalculator />
-          </div>
-        </div>
-      </section>
+      <PricingSection />
 
-      {/* FAQ */}
-      <section id="faq" className="container-x mt-32 scroll-mt-20 sm:mt-40">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr]">
-          <h2 className="h-section">Questions owners ask us.</h2>
-          <div className="divide-y divide-line border-y border-line">
-            {LMS_FAQ.map((f) => (
-              <details key={f.question} className="faq group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium sm:text-xl [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-500 group-open:rotate-45" aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-4 max-w-2xl leading-relaxed text-muted">{f.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqList items={LMS_FAQ} />
 
       <ContactCta
         title="See it working in 20 minutes."

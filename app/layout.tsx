@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Geist_Mono, Nanum_Pen_Script } from "next/font/google";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { Analytics } from "@/components/analytics/Analytics";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { Background } from "@/components/layout/Background";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -56,6 +58,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </MotionProvider>
         <SmoothScroll />
+        <WhatsAppFloat />
+        <Analytics />
 
         {/* ===== COOKIE CONSENT (CMP) GOES HERE, must load before ads. See ConsentBanner.tsx ===== */}
         <ConsentBanner />

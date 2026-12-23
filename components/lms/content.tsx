@@ -126,6 +126,7 @@ export const SETUP_STEPS: [title: string, text: string][] = [
 ];
 
 export const PRICING = {
+  usd: 1000,
   price: "$1,000",
   includes: [
     "The full LMS, branded as your academy",

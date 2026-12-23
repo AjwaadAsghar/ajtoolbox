@@ -726,3 +726,22 @@ html[data-theme="dark"] .logo-dark { display: block; }
 .calc-range:active::-webkit-slider-thumb { transform: scale(1.15); }
 .calc-range:focus-visible { outline: none; }
 .calc-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-fg); outline-offset: 3px; }
+.price-approx { font-size: 0.42em; font-weight: 500; letter-spacing: -0.01em; color: var(--color-muted); vertical-align: 0.6em; }
+
+/* ---------- Floating WhatsApp button ---------- */
+.wa-float {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 90; display: inline-flex; align-items: center; gap: 0.6rem;
+  height: 3.25rem; padding-inline: 1rem 1.2rem; border-radius: 999px; background: #1f8f52; color: #fff; font-weight: 500;
+  box-shadow: 0 10px 30px -8px rgb(14 26 71 / 0.45);
+  transition: transform 0.4s var(--ease-out-expo), opacity 0.4s, box-shadow 0.4s;
+}
+.wa-float:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -8px rgb(14 26 71 / 0.5); }
+.wa-float:focus-visible { outline: 2px solid var(--color-pen); outline-offset: 3px; }
+.wa-float[data-hidden="true"] { opacity: 0; transform: translateY(1rem); pointer-events: none; }
+.wa-float svg { width: 1.4rem; height: 1.4rem; }
+@media (max-width: 639px) { .wa-float { padding-inline: 0; width: 3.25rem; justify-content: center; } .wa-float span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+
+/* ---------- Country pages ---------- */
+.h-country { font-size: clamp(2.5rem, 6.6vw, 6.2rem); line-height: 0.98; letter-spacing: -0.035em; }
+.country-pen { font-family: var(--font-hand); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; color: var(--color-pen); transform: rotate(-1.5deg); transform-origin: left; }

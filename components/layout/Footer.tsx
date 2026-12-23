@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COUNTRY_PAGES } from "@/lib/countries";
 import { footerNav, mainNav, site, whatsappUrl } from "@/lib/site";
 
 export function Footer() {
@@ -35,6 +36,13 @@ export function Footer() {
                 Questions
               </Link>
             </li>
+            {COUNTRY_PAGES.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/lms/${c.slug}`} className="text-muted transition-colors hover:text-fg">
+                  LMS in {c.short}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <nav aria-label="Studio">
