@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: "Book a demo",
+  title: "Book a Free LMS Demo",
   description: "Book a free 20-minute demo of the AJ Toolbox LMS for your academy, or message us on WhatsApp or email.",
   path: "/contact",
 });

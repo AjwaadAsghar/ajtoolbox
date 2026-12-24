@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, caseStudyJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { FeatureTabs } from "@/components/lms/FeatureTabs";
 import { BEFORE_AFTER, SETUP_STEPS as STEPS, TABS } from "@/components/lms/content";
 import { AttendanceMock, BrowserFrame, GuardianMock, McqMock, PhoneFrame, StudentDashboardMock } from "@/components/lms/Mocks";
@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   description:
     "How we designed and built the learning management system for the Chembridge chemistry academy: live Zoom classes with automatic attendance, recordings, notes, past papers, MCQ tests, fees, online payments and a parent portal.",
   path: "/work/chembridge-lms",
-  image: "/work/lms/login.jpg",
+  image: "/work/chembridge-lms/opengraph-image",
 });
 
 const FACTS = [
@@ -97,6 +97,7 @@ export default function LmsPage() {
             { name: "Work", path: "/work" },
             { name: "Chembridge LMS", path: "/work/chembridge-lms" },
           ]),
+          caseStudyJsonLd(),
           faqJsonLd(FAQ),
         ]}
       />

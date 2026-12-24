@@ -8,13 +8,14 @@ import { PricingSection } from "@/components/home/PricingSection";
 import { HeroMark } from "@/components/home/HeroMark";
 import { Messages } from "@/components/home/Messages";
 import { LMS_FAQ } from "@/components/lms/content";
-import { faqJsonLd, JsonLd, websiteJsonLd } from "@/components/seo/JsonLd";
+import { faqJsonLd, JsonLd, lmsServiceJsonLd, lmsSoftwareJsonLd, websiteJsonLd } from "@/components/seo/JsonLd";
 import { ContactCta } from "@/components/studio/Sections";
+import { COUNTRY_PAGES } from "@/lib/countries";
 import { buildMetadata } from "@/lib/seo";
 import { site, whatsappUrl } from "@/lib/site";
 
 export const metadata = buildMetadata({
-  title: `${site.name}: Your Academy's Own LMS, on Your Own Domain`,
+  title: `LMS for Tuition Academies, on Your Own Domain | ${site.name}`,
   description: site.description,
   path: "/",
   absoluteTitle: true,
@@ -32,7 +33,7 @@ export default function HomePage() {
 
   return (
     <>
-      <JsonLd data={[websiteJsonLd(), faqJsonLd(LMS_FAQ)]} />
+      <JsonLd data={[websiteJsonLd(), lmsServiceJsonLd(), lmsSoftwareJsonLd(), faqJsonLd(LMS_FAQ)]} />
 
       {/* Hero: the headline gets marked */}
       <section className="container-x flex min-h-[94svh] flex-col justify-center pb-16 pt-32 sm:pt-36">
@@ -140,6 +141,18 @@ export default function HomePage() {
       </section>
 
       <PricingSection />
+
+      <nav aria-label="Countries we set up academies in" className="container-x mt-10 text-muted">
+        Setting up academies in{" "}
+        {COUNTRY_PAGES.map((c, i) => (
+          <span key={c.slug}>
+            <Link href={`/lms/${c.slug}`} className="text-fg underline decoration-line underline-offset-4 hover:decoration-pen">
+              {c.short === "UAE" ? "the UAE" : c.short}
+            </Link>
+            {i < COUNTRY_PAGES.length - 2 ? ", " : i === COUNTRY_PAGES.length - 2 ? " and " : "."}
+          </span>
+        ))}
+      </nav>
 
       <FaqList items={LMS_FAQ} />
 

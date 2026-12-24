@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { JsonLd, organizationJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -30,8 +31,12 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  // Add after verifying in Google Search Console:
-  // verification: { google: "YOUR_SEARCH_CONSOLE_TOKEN" },
+  // Google Search Console and Bing Webmaster Tools: set the tokens as env vars in Vercel.
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+  },
+  category: "education",
 };
 
 export const viewport: Viewport = {
@@ -45,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="light" className={`${sans.variable} ${pen.variable} ${mono.variable}`}>
       <body className="min-h-dvh">
+        <JsonLd data={organizationJsonLd()} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink"

@@ -6,7 +6,7 @@ import { FeatureExplorer } from "@/components/home/FeatureExplorer";
 import { SecuritySection } from "@/components/home/SecuritySection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { LMS_FAQ } from "@/components/lms/content";
-import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, JsonLd, lmsServiceJsonLd } from "@/components/seo/JsonLd";
 import { ContactCta } from "@/components/studio/Sections";
 import { cityList, COUNTRY_PAGES, countryPage } from "@/lib/countries";
 import { buildMetadata } from "@/lib/seo";
@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props) {
     title: `LMS for Tuition Centres in ${c.short}: Your Academy's Own Platform`,
     description: `An LMS for tuition academies in ${cityList(c.cities)}: live Zoom classes with automatic attendance, recordings, tests, online fees in ${c.currency} and a parent portal, under your own name and domain. $1,000, paid once.`,
     path: `/lms/${c.slug}`,
+    image: `/lms/${c.slug}/opengraph-image`,
     absoluteTitle: true,
   });
 }
@@ -46,6 +47,7 @@ export default async function CountryPage({ params }: Props) {
     <>
       <JsonLd
         data={[
+          lmsServiceJsonLd({ country: c.short === "UAE" ? "United Arab Emirates" : c.short, path: `/lms/${c.slug}` }),
           faqJsonLd(faq),
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
