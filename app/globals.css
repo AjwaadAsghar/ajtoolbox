@@ -862,3 +862,5 @@ html[data-theme="dark"] .logo-dark { display: block; }
 .bp-yes { display: inline-grid; width: 20px; height: 20px; place-items: center; border-radius: 999px; background: color-mix(in srgb, var(--brand) 14%, #fff); color: color-mix(in srgb, var(--brand) 85%, #0e1a47); font-size: 11px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .bp-day, .bp-player-bar i, .bp-live-pill i { animation: none; } }
 .bp-note { margin-top: 1rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-muted); }
+.bp-eye { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 999px; color: #6b7290; }
+.bp-eye:hover { background: #f0f1f5; color: #0e1a47; }

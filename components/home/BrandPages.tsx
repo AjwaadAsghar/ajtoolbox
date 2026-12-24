@@ -987,7 +987,7 @@ export function TeacherFees({ cur }: { cur: Curriculum }) {
   ];
   return (
     <>
-      <PageHead title="Fees" sub={`March, all ${cur.courses[0]} courses`}>
+      <PageHead title="Orders" sub={`Fee payments for March, all ${cur.courses[0]} courses`}>
         <span className="text-[12px]" style={{ color: MUTED }}>
           Coupons and discounts built in
         </span>
@@ -1039,7 +1039,7 @@ export function TeacherTeam({ cur }: { cur: Curriculum }) {
   ] as const;
   return (
     <>
-      <PageHead title="Team" sub="Give your assistants their own logins. They only see what you allow.">
+      <PageHead title="Manage users" sub="Give your assistants their own logins. They only see what you allow.">
         <span className="bp-btn">Invite someone</span>
       </PageHead>
       <div className="grid grid-cols-3 gap-4">

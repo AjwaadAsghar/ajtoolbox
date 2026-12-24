@@ -178,7 +178,7 @@ export function BrandPreview() {
 const NAV: Record<View, [label: string, icon: keyof typeof ICONS, badge?: number][]> = {
   student: [["Dashboard", "grid"], ["My courses", "book"], ["Live classes", "video"], ["Recordings", "play"], ["Tests", "check", 1], ["Fees", "wallet"]],
   parent: [["Overview", "grid"], ["Attendance", "calendar"], ["Results", "chart"], ["Fees", "wallet", 1], ["Messages", "chat", 2]],
-  teacher: [["Dashboard", "grid"], ["Courses", "book"], ["Live classes", "video"], ["Students", "users"], ["Sign-ups", "userplus", 4], ["Fees", "wallet"], ["Team", "team"], ["Doubts", "chat", 3]],
+  teacher: [["Dashboard", "grid"], ["Courses", "book"], ["Live classes", "video"], ["Students", "users"], ["Sign-ups", "userplus", 4], ["Orders", "wallet"], ["Manage users", "team"], ["Doubts", "chat", 3]],
 };
 
 const ICONS = {
@@ -226,8 +226,8 @@ const PAGES: Record<View, Record<string, (p: { cur: Curriculum; go: P.Go }) => R
     "Live classes": (p) => <P.TeacherLive {...p} />,
     Students: (p) => <P.TeacherStudents {...p} />,
     "Sign-ups": (p) => <P.TeacherSignups {...p} />,
-    Fees: (p) => <P.TeacherFees {...p} />,
-    Team: (p) => <P.TeacherTeam {...p} />,
+    Orders: (p) => <P.TeacherFees {...p} />,
+    "Manage users": (p) => <P.TeacherTeam {...p} />,
     Doubts: (p) => <P.TeacherDoubts {...p} />,
   },
 };

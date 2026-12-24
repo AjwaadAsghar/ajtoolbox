@@ -4,6 +4,7 @@ import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { FeatureTabs } from "@/components/lms/FeatureTabs";
 import { BEFORE_AFTER, SETUP_STEPS as STEPS, TABS } from "@/components/lms/content";
 import { AttendanceMock, BrowserFrame, GuardianMock, McqMock, PhoneFrame, StudentDashboardMock } from "@/components/lms/Mocks";
+import { RealScreens } from "@/components/lms/RealScreens";
 import { Scaled } from "@/components/lms/Scaled";
 import { ContactCta } from "@/components/studio/Sections";
 import { Reveal } from "@/components/ui/Reveal";
@@ -273,6 +274,17 @@ export default function LmsPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      {/* Real screens */}
+      <section className="container-x mt-28 sm:mt-36">
+        <Reveal className="mb-10 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+          <h2 className="text-[clamp(2.4rem,4.6vw,4rem)]">The real thing, in use every day.</h2>
+          <p className="text-lg leading-relaxed text-muted">
+            Screenshots from lms.chembridge.org, with personal details removed. Your academy&apos;s version carries your name, logo and colours.
+          </p>
+        </Reveal>
+        <RealScreens />
       </section>
 
       {/* Spotlight: Zoom */}

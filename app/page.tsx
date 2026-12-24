@@ -111,10 +111,10 @@ export default function HomePage() {
           </div>
           <div className="relative overflow-hidden rounded-2xl shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_40px_80px_-40px_rgb(0_0_0/0.7)]">
             <Image
-              src="/work/lms/login.jpg"
-              alt="The Chembridge LMS sign-in page at lms.chembridge.org"
-              width={1600}
-              height={1000}
+              src="/work/lms/admin-dashboard.jpg"
+              alt="The owner's dashboard in the Chembridge LMS: courses, students, fees and upcoming classes"
+              width={1906}
+              height={911}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-auto w-full"
             />

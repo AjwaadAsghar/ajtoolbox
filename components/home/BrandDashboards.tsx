@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 
 /**
  * The three sample dashboards inside the brand preview: student, parent and teacher.
@@ -470,6 +470,7 @@ export function ParentView({ cur, go }: { cur: Curriculum; go?: (page: string) =
 /* ---------------------------------------------------------------- teacher */
 
 export function TeacherView({ cur, go }: { cur: Curriculum; go?: (page: string) => void }) {
+  const [showFees, setShowFees] = useState(false);
   const buckets = ["<40", "40s", "50s", "60s", "70s", "80s", "90+"];
   const counts = [2, 3, 6, 11, 14, 9, 5];
   const top = Math.max(...counts);
@@ -486,34 +487,79 @@ export function TeacherView({ cur, go }: { cur: Curriculum; go?: (page: string) 
       </Header>
 
       <div className="mt-4 grid grid-cols-4 gap-3">
-        <Kpi label="My students" value="128" note="Across 4 batches" spark={[104, 109, 112, 118, 121, 128]} delta="+6" />
-        <Kpi label="Attendance today" value="91%" note="From Zoom, automatic" spark={[86, 88, 85, 90, 89, 91]} />
-        <Kpi label="To mark" value="12" note="Assignments handed in" />
-        <Kpi label="Open doubts" value="5" note="2 waiting over a day" />
+        <Kpi label="Total courses" value="4" note="All statuses" />
+        <Kpi label="Total students" value="128" note="Actively enrolled" spark={[104, 109, 112, 118, 121, 128]} delta="+6" />
+        <div className="bp-card !py-3.5">
+          <div className="flex items-center justify-between">
+            <p className="text-[12.5px]" style={{ color: MUTED }}>
+              Fee collected
+            </p>
+            <button type="button" onClick={() => setShowFees((v) => !v)} className="bp-eye" aria-label={showFees ? "Hide fees" : "Show fees"}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                <circle cx="12" cy="12" r="3" />
+                {!showFees && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </div>
+          <p className="bp-kpi mt-1.5">{showFees ? "AED 52,400" : "******"}</p>
+          <p className="mt-0.5 text-[11.5px]" style={{ color: MUTED }}>
+            {showFees ? "This month, paid payments" : "Hidden. Tap the eye to show"}
+          </p>
+        </div>
+        <Kpi label="Upcoming classes" value="3" note="Scheduled sessions" />
       </div>
 
       <div className="mt-3.5 grid grid-cols-[1.55fr_1fr] gap-3.5">
-        <Card title="Attendance, last 12 classes" aside={<Delta>+4% this month</Delta>}>
-          <AreaChart data={[82, 85, 80, 86, 84, 88, 83, 87, 90, 88, 92, 91]} labels={["", "Feb", "", "", "", "", "", "Mar", "", "", "", "Today"]} w={462} h={150} min={70} max={100} />
-        </Card>
-        <Card title="Chapter 4 test" aside={<span className="text-[12px] font-semibold">Average 71%</span>}>
-          <svg width="290" height="150" className="block">
-            {counts.map((c, i) => {
-              const bh = (c / top) * 100;
-              const x = 6 + i * 41;
+        <Card title="Students per course" aside={<span className="text-[11.5px]" style={{ color: MUTED }}>Active enrollments</span>}>
+          <svg width="462" height="150" className="block">
+            {[
+              ["Batch A", 46],
+              ["Batch B", 39],
+              ["Past papers", 31],
+              ["Summer", 12],
+            ].map(([l, v], i) => {
+              const bh = ((v as number) / 46) * 104;
+              const x = 26 + i * 112;
               return (
-                <g key={buckets[i]}>
-                  <rect x={x} y={126 - bh} width="31" height={bh} rx="5" fill={c === top ? "var(--brand)" : "color-mix(in srgb, var(--brand) 28%, #fff)"} className="bp-grow" style={{ "--d": i } as React.CSSProperties} />
-                  <text x={x + 15.5} y={120 - bh} textAnchor="middle" fontSize="10.5" fontWeight="600" fill={INK} className="bp-pop">
-                    {c}
+                <g key={l as string}>
+                  <line x1="0" x2="462" y1="126" y2="126" stroke={LINE} />
+                  <rect x={x} y={126 - bh} width="64" height={bh} rx="7" fill="var(--brand)" opacity={1 - i * 0.16} className="bp-grow" style={{ "--d": i } as React.CSSProperties} />
+                  <text x={x + 32} y={120 - bh} textAnchor="middle" fontSize="11" fontWeight="700" fill={INK} className="bp-pop">
+                    {v}
                   </text>
-                  <text x={x + 15.5} y="144" textAnchor="middle" fontSize="10.5" fill={MUTED}>
-                    {buckets[i]}
+                  <text x={x + 32} y="144" textAnchor="middle" fontSize="10.5" fill={MUTED}>
+                    {l}
                   </text>
                 </g>
               );
             })}
           </svg>
+        </Card>
+        <Card title="Courses by status">
+          <div className="flex items-center gap-4">
+            <Ring value={75} size={104} stroke={12}>
+              <span>
+                <span className="block text-[22px] font-bold leading-none">3/4</span>
+                <span className="text-[10.5px]" style={{ color: MUTED }}>
+                  live now
+                </span>
+              </span>
+            </Ring>
+            <ul className="flex-1 space-y-2.5 text-[12.5px]">
+              {[
+                ["Live", 3, "var(--brand)"],
+                ["Enrolling", 1, "color-mix(in srgb, var(--brand) 40%, #fff)"],
+                ["Archived", 2, "#d5d9e5"],
+              ].map(([l, n, c]) => (
+                <li key={l as string} className="flex items-center gap-2">
+                  <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c as string }} />
+                  <span className="flex-1">{l}</span>
+                  <b>{n}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Card>
       </div>
 
