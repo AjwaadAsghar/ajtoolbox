@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AreaChart, Avatar, Card, type Curriculum, Delta, Kpi, LINE, MUTED, Ring } from "./BrandDashboards";
 
 /**
@@ -290,30 +290,119 @@ export function StudentRecordings({ cur }: { cur: Curriculum }) {
     ["Chapter 3: worked examples", "49m", 100],
     ["Doubt session", "37m", 20],
   ] as const;
+  const [state, setState] = useState<"idle" | "playing" | "paused" | "ended">("idle");
+  const [speed, setSpeed] = useState(1);
+  const [auto, setAuto] = useState(true);
+  const [count, setCount] = useState(3);
+  const next = recs[playing + 1];
+  const watched = recs[playing][2];
+  const resume = watched === 100 ? 0 : watched;
+  function playNext() {
+    setPlaying((p) => Math.min(p + 1, recs.length - 1));
+    setState("playing");
+  }
+  // When a recording ends with autoplay on, count down and start the next one.
+  const hasNext = Boolean(next);
+  useEffect(() => {
+    if (state !== "ended" || !auto || !hasNext) return;
+    setCount(3);
+    const t = setInterval(() => setCount((n) => n - 1), 1000);
+    return () => clearInterval(t);
+  }, [state, auto, hasNext, playing]);
+  useEffect(() => {
+    if (state === "ended" && auto && hasNext && count <= 0) playNext();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [count]);
   return (
     <>
-      <PageHead title="Recordings" sub="Every class is recorded and added here.">
-        <Tabs tabs={courses.map((x) => x.name)} value={c.name} onChange={(n) => (setCourse(courses.findIndex((x) => x.name === n)), setPlaying(0))} />
+      <PageHead title="Recordings" sub="Every class is recorded and added here. Click one to play it.">
+        <Tabs tabs={courses.map((x) => x.name)} value={c.name} onChange={(n) => (setCourse(courses.findIndex((x) => x.name === n)), setPlaying(0), setState("idle"))} />
       </PageHead>
       <div className="grid grid-cols-[1.45fr_1fr] gap-4">
         <div key={course + "-" + playing} className="bp-swap">
           <Thumb i={playing + course * 3} className="bp-player">
-            <span className="bp-play">
-              <PlayIcon size={22} />
-            </span>
+            <button
+              type="button"
+              className="absolute inset-0 z-[1] grid place-items-center"
+              onClick={() => setState(state === "playing" ? "paused" : "playing")}
+              aria-label={state === "playing" ? "Pause" : "Play"}
+            >
+              {state !== "playing" && state !== "ended" && (
+                <span className="bp-play">
+                  <PlayIcon size={22} />
+                </span>
+              )}
+            </button>
+            {state === "ended" && (
+              <div className="bp-upnext bp-swap">
+                {auto && next ? (
+                  <>
+                    <p className="text-[11.5px] opacity-80">Up next in {count}</p>
+                    <p className="mt-0.5 text-[15px] font-semibold">{next[0]}</p>
+                    <div className="mt-3 flex justify-center gap-2">
+                      <button type="button" className="bp-join !px-4 !py-1.5 !text-[12px]" onClick={() => playNext()}>
+                        Play now
+                      </button>
+                      <button type="button" className="bp-upnext-ghost" onClick={() => setState("idle")}>
+                        Cancel
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <button type="button" className="bp-join !px-4 !py-1.5 !text-[12px]" onClick={() => setState("playing")}>
+                    Watch again
+                  </button>
+                )}
+              </div>
+            )}
             <span className="bp-player-bar">
-              <i />
+              <i
+                key={playing + state}
+                className={state === "playing" || state === "paused" ? "bp-progress" : ""}
+                style={
+                  {
+                    "--from": `${state === "ended" ? 100 : resume}%`,
+                    width: state === "ended" ? "100%" : `${resume}%`,
+                    animationDuration: `${7 / speed}s`,
+                    animationPlayState: state === "paused" ? "paused" : "running",
+                  } as React.CSSProperties
+                }
+                onAnimationEnd={() => setState("ended")}
+              />
             </span>
           </Thumb>
-          <p className="mt-3 text-[16px] font-semibold">{recs[playing][0]}</p>
-          <p className="text-[12.5px]" style={{ color: MUTED }}>
-            {c.name}, {c.teacher}, {recs[playing][1]}. Notes for this class are attached.
+          <div className="mt-2.5 flex items-center gap-3">
+            <button type="button" className="bp-ctl" onClick={() => setState(state === "playing" ? "paused" : "playing")} aria-label={state === "playing" ? "Pause" : "Play"}>
+              {state === "playing" ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+                </svg>
+              ) : (
+                <PlayIcon size={14} />
+              )}
+            </button>
+            <div className="bp-tabs !p-0.5">
+              {[1, 1.25, 1.5, 2].map((x) => (
+                <button key={x} type="button" className={`!px-2.5 !py-1 !text-[11.5px] ${speed === x ? "is-on" : ""}`} onClick={() => setSpeed(x)}>
+                  {x}x
+                </button>
+              ))}
+            </div>
+            <button type="button" className="ml-auto flex items-center gap-2 text-[12px]" onClick={() => setAuto((v) => !v)} aria-pressed={auto}>
+              <span className={`bp-switch ${auto ? "is-on" : ""}`} />
+              Autoplay next
+            </button>
+          </div>
+          <p className="mt-2.5 text-[15px] font-semibold">{recs[playing][0]}</p>
+          <p className="text-[12px]" style={{ color: MUTED }}>
+            {c.name}, {c.teacher}, {recs[playing][1]}.{" "}
+            {resume > 0 && resume < 100 ? "Picks up where you left off." : "Notes for this class are attached."}
           </p>
         </div>
         <ul className="space-y-2">
           {recs.map(([t, d, w], i) => (
             <li key={t}>
-              <button type="button" onClick={() => setPlaying(i)} className={`bp-rec ${i === playing ? "is-on" : ""}`}>
+              <button type="button" onClick={() => (setPlaying(i), setState("playing"))} className={`bp-rec ${i === playing ? "is-on" : ""}`}>
                 <Thumb i={i + course * 3} className="!h-11 !w-16 shrink-0 !rounded-md">
                   <PlayIcon size={12} />
                 </Thumb>

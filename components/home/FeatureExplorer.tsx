@@ -26,6 +26,7 @@ const GROUPS: { title: string; items: [text: string, roles: Role[]][] }[] = [
     title: "Recordings and notes",
     items: [
       ["Recordings in chapter folders", ["student", "teacher"]],
+      ["Autoplay, with next and previous", ["student"]],
       ["Notes and books in the browser", ["student", "teacher"]],
       ["Topical and yearly past papers", ["student", "teacher"]],
       ["Share content across courses", ["teacher", "owner"]],

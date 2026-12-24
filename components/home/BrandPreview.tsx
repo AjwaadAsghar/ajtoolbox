@@ -165,6 +165,10 @@ export function BrandPreview() {
             </Scaled>
           </div>
         </div>
+        <p className="bp-note">
+          This is a prototype for you to play with. Your real LMS goes further, with more features and more ways to work, and it&apos;s set up around how
+          your academy runs.
+        </p>
       </div>
     </div>
   );
