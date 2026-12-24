@@ -47,7 +47,7 @@ const ALL_IN_ONE: [string, string, string[]][] = [
   ["test", "Tests and marking", ["Timed MCQ tests, marked instantly", "Bulk upload from Word", "Quizzes and assignments", "Checked copies returned", "Test reminders"]],
   ["card", "Fees and payments", ["Monthly fee schedules", "PayFast card and bank payments", "Bank receipts approved in a click", "Free months, waivers, coupons", "Overdue banners"]],
   ["users", "People and roles", ["Super admin, teachers and TAs", "Admin assistants for the front desk", "Student and parent portals", "Doubts and feedback", "Notifications and emails"]],
-  ["cog", "Running it safely", ["No shared student logins", "Permissions enforced in the database", "Excel and PDF exports", "Usage and storage analytics", "Built for phones first"]],
+  ["cog", "Running it safely", ["A login for every student", "Email sign-up with a one-time code", "One device per account at a time", "Permissions enforced in the database", "Excel and PDF exports"]],
 ];
 
 const FAQ = [

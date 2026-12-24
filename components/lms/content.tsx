@@ -147,6 +147,16 @@ export const YOURS: [title: string, text: string][] = [
   ["Changed for you", "Need a new fee rule or report? Tell us on WhatsApp. You aren't stuck waiting on a big platform's roadmap."],
 ];
 
+/** Logins and security, as the Chembridge LMS does them. */
+export const SECURITY: [title: string, text: string][] = [
+  ["A login for every person", "Every student, parent, teacher and assistant has their own account. No shared passwords, no group logins."],
+  ["Email checked with a code", "New sign-ups confirm their email with a one-time code before they get in. Forgotten passwords are reset the same way."],
+  ["One device at a time", "Each account works on one device at a time, so a login can't be passed around a class."],
+  ["You approve who gets in", "New sign-ups wait for your approval before they can see any course."],
+  ["Your own database", "Your LMS has its own database on your hosting. Permissions are checked there, so assistants never see fees."],
+  ["Emails from your academy", "Sign-in codes, reminders and notices are emailed from your academy's own address."],
+];
+
 export const LMS_FAQ: { question: string; answer: string }[] = [
   {
     question: "Is this a real LMS that's already in use?",
@@ -187,6 +197,11 @@ export const LMS_FAQ: { question: string; answer: string }[] = [
     question: "Do we need our own hosting and domain?",
     answer:
       "Yes. The LMS goes on hosting and a domain in your academy's name, so you own all of it. If you don't have hosting yet, we'll tell you what to sign up for on the demo call.",
+  },
+  {
+    question: "How secure is it? Can students share logins?",
+    answer:
+      "Every student has their own login. They confirm their email with a one-time code when they sign up, and each account works on one device at a time, so logins can't be shared around. You approve every new sign-up, and permissions are enforced in your own database.",
   },
   {
     question: "Who owns our data?",

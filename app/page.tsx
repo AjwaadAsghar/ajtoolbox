@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BrandPreview } from "@/components/home/BrandPreview";
 import { FaqList } from "@/components/home/FaqList";
 import { FeatureExplorer } from "@/components/home/FeatureExplorer";
+import { SecuritySection } from "@/components/home/SecuritySection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { HeroMark } from "@/components/home/HeroMark";
 import { Messages } from "@/components/home/Messages";
@@ -90,6 +91,8 @@ export default function HomePage() {
         </div>
         <FeatureExplorer />
       </section>
+
+      <SecuritySection />
 
       {/* Proof */}
       <section className="forest mt-32 py-24 sm:mt-40 sm:py-32">

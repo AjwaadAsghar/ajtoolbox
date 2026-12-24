@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FaqList } from "@/components/home/FaqList";
 import { HeroMark } from "@/components/home/HeroMark";
 import { FeatureExplorer } from "@/components/home/FeatureExplorer";
+import { SecuritySection } from "@/components/home/SecuritySection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { LMS_FAQ } from "@/components/lms/content";
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from "@/components/seo/JsonLd";
@@ -109,6 +110,8 @@ export default async function CountryPage({ params }: Props) {
         </div>
         <FeatureExplorer />
       </section>
+
+      <SecuritySection />
 
       <PricingSection currency={c.currency} />
 

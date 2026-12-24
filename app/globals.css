@@ -864,3 +864,19 @@ html[data-theme="dark"] .logo-dark { display: block; }
 .bp-note { margin-top: 1rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-muted); }
 .bp-eye { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 999px; color: #6b7290; }
 .bp-eye:hover { background: #f0f1f5; color: #0e1a47; }
+
+/* ---------- Security: one-time code card ---------- */
+.otp-card { max-width: 26rem; padding: 2rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 0 0 1px rgb(14 26 71 / 0.07), 0 30px 60px -40px rgb(14 26 71 / 0.45); }
+.otp-digit {
+  display: grid; width: 3rem; height: 3.5rem; place-items: center; border-radius: 0.8rem; font-size: 1.5rem; font-weight: 650;
+  background: var(--color-ink); box-shadow: inset 0 0 0 1.5px rgb(14 26 71 / 0.12);
+}
+.otp-ok { display: flex; align-items: center; gap: 0.55rem; padding: 0.75rem 0.9rem; border-radius: 0.8rem; background: #e3f6ea; color: #13803f; font-size: 0.92rem; font-weight: 550; }
+@supports (animation-timeline: view()) {
+  .otp-digit { animation: otp-in linear both; animation-timeline: view(); animation-range: entry calc(30% + var(--i) * 6%) entry calc(45% + var(--i) * 6%); }
+  .otp-ok { animation: otp-ok linear both; animation-timeline: view(); animation-range: entry 85% cover 45%; }
+  @keyframes otp-in { from { color: transparent; box-shadow: inset 0 0 0 1.5px rgb(14 26 71 / 0.12); } to { box-shadow: inset 0 0 0 1.5px var(--color-fg); } }
+  @keyframes otp-ok { from { opacity: 0; transform: translateY(8px); } }
+}
+@media (prefers-reduced-motion: reduce) { .otp-digit, .otp-ok { animation: none; } }
+@media (max-width: 420px) { .otp-digit { width: 2.5rem; height: 3rem; font-size: 1.25rem; } .otp-card { padding: 1.4rem; } }
